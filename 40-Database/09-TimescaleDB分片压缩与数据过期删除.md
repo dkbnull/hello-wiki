@@ -428,6 +428,9 @@ drop_chunks 只按时间删。按业务维度删除需要 DELETE（可先 `decom
     <a href="https://mp.weixin.qq.com/s/Pewm94GTG4dGn-dlvR0OBw" target="_blank">
        <img src="https://img.shields.io/badge/微信公众号-访问地址-brightgreen?logo=wechat">
     </a>
+    <a href="https://blog.csdn.net/dkbnull/article/details/172001229" target="_blank">
+       <img src="https://img.shields.io/badge/CSDN-访问地址-red?logo=csdn">
+    </a>
     <a href="https://juejin.cn/post/7699871906405892138" target="_blank">
        <img src="https://img.shields.io/badge/掘金-访问地址-blue?logo=juejin">
     </a>

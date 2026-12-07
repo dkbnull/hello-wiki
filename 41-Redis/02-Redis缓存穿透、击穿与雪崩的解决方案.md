@@ -1140,6 +1140,9 @@ public class SentinelRuleConfig {
     <a href="https://mp.weixin.qq.com/s/Bnnj8L14QdOhT9SKJG9u8w" target="_blank">
        <img src="https://img.shields.io/badge/微信公众号-访问地址-brightgreen?logo=wechat">
     </a>
+    <a href="https://blog.csdn.net/dkbnull/article/details/165098593" target="_blank">
+       <img src="https://img.shields.io/badge/CSDN-访问地址-red?logo=csdn">
+    </a>
     <a href="https://juejin.cn/post/7657063330017148937" target="_blank">
        <img src="https://img.shields.io/badge/掘金-访问地址-blue?logo=juejin">
     </a>

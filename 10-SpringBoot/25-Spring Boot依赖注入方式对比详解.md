@@ -1049,6 +1049,9 @@ class OrderServiceFieldInjectionTest {
     <a href="https://mp.weixin.qq.com/s/AT0SZsxNDlvVzqoLDQ2dbQ" target="_blank">
        <img src="https://img.shields.io/badge/微信公众号-访问地址-brightgreen?logo=wechat">
     </a>
+    <a href="https://blog.csdn.net/dkbnull/article/details/171437735" target="_blank">
+       <img src="https://img.shields.io/badge/CSDN-访问地址-red?logo=csdn">
+    </a>
     <a href="https://juejin.cn/post/7665553448478507018" target="_blank">
        <img src="https://img.shields.io/badge/掘金-访问地址-blue?logo=juejin">
     </a>
