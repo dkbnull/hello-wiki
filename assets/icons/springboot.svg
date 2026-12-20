@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- Spring Boot 分类图标 - 叶子（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#6db33f"/>
+    <path d="M28 100 Q28 40 100 28 Q92 96 36 100 Q32 100 28 100 Z" fill="#ffffff"/>
+    <path d="M40 88 Q60 68 92 40" fill="none" stroke="#6db33f" stroke-width="4" stroke-linecap="round"/>
+</svg>

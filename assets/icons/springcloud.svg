@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- Spring Cloud 分类图标 - 云朵（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#0a9b8e"/>
+    <ellipse cx="44" cy="78" rx="22" ry="18" fill="#ffffff"/>
+    <ellipse cx="72" cy="68" rx="28" ry="24" fill="#ffffff"/>
+    <ellipse cx="96" cy="80" rx="18" ry="14" fill="#ffffff"/>
+    <rect x="32" y="78" width="72" height="18" rx="9" fill="#ffffff"/>
+    <circle cx="50" cy="58" r="4" fill="#ffffff" opacity="0.6"/>
+    <circle cx="64" cy="46" r="5" fill="#ffffff" opacity="0.4"/>
+</svg>

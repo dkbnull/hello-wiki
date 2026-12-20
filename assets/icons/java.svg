@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- Java 分类图标 - 咖啡杯（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#f89820"/>
+    <path d="M32 48 L32 88 Q32 100 44 100 L76 100 Q88 100 88 88 L88 48 Z" fill="#ffffff"/>
+    <path d="M88 56 Q104 56 104 70 Q104 84 88 84" fill="none" stroke="#ffffff" stroke-width="6"/>
+    <path d="M48 28 Q52 36 48 44" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M64 28 Q68 36 64 44" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="32" y="44" width="56" height="8" rx="2" fill="#ffffff"/>
+</svg>

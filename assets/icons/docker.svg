@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- Docker 分类图标 - 鲸鱼+容器（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#2496ed"/>
+    <rect x="28" y="40" width="16" height="16" fill="#ffffff"/>
+    <rect x="48" y="40" width="16" height="16" fill="#ffffff"/>
+    <rect x="68" y="40" width="16" height="16" fill="#ffffff"/>
+    <rect x="48" y="20" width="16" height="16" fill="#ffffff"/>
+    <rect x="68" y="20" width="16" height="16" fill="#ffffff"/>
+    <path d="M16 68 Q16 56 32 56 L96 56 Q112 56 112 72 L112 80 Q112 96 96 100 Q80 104 48 104 Q24 104 16 92 Z" fill="#ffffff"/>
+    <circle cx="36" cy="74" r="4" fill="#2496ed"/>
+</svg>

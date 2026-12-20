@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- 杂项分类图标 - 齿轮（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#6c757d"/>
+    <path d="M64 18 L70 18 L72 34 L80 36 L88 24 L94 28 L90 42 L96 48 L108 44 L110 50 L98 58 L98 66 L110 74 L108 80 L96 76 L90 82 L94 96 L88 100 L80 88 L72 90 L70 106 L64 106 L58 106 L56 90 L48 88 L40 100 L34 96 L38 82 L32 76 L20 80 L18 74 L30 66 L30 58 L18 50 L20 44 L32 48 L38 42 L34 28 L40 24 L48 36 L56 34 L58 18 Z" fill="#ffffff"/>
+    <circle cx="64" cy="62" r="16" fill="#6c757d"/>
+</svg>

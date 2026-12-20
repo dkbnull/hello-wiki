@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- Linux 分类图标 - 企鹅（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#2c2c2c"/>
+    <ellipse cx="64" cy="72" rx="32" ry="40" fill="#ffffff"/>
+    <ellipse cx="64" cy="80" rx="22" ry="28" fill="#1a1a1a"/>
+    <circle cx="52" cy="42" r="8" fill="#ffffff"/>
+    <circle cx="76" cy="42" r="8" fill="#ffffff"/>
+    <circle cx="52" cy="42" r="4" fill="#2c2c2c"/>
+    <circle cx="76" cy="42" r="4" fill="#2c2c2c"/>
+    <path d="M56 56 L64 64 L72 56 Z" fill="#f89820"/>
+    <ellipse cx="50" cy="100" rx="10" ry="8" fill="#f89820"/>
+    <ellipse cx="78" cy="100" rx="10" ry="8" fill="#f89820"/>
+</svg>

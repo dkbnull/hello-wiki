@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <!-- Android 分类图标 - 机器人头（无留白） -->
+    <rect x="0" y="0" width="128" height="128" rx="16" fill="#3ddc84"/>
+    <rect x="0" y="50" width="128" height="78" rx="16" fill="#2eb872"/>
+    <line x1="36" y1="34" x2="44" y2="48" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="92" y1="34" x2="84" y2="48" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="48" width="80" height="50" rx="25" fill="#ffffff"/>
+    <circle cx="48" cy="73" r="6" fill="#3ddc84"/>
+    <circle cx="80" cy="73" r="6" fill="#3ddc84"/>
+</svg>
