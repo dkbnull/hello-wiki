@@ -1,27 +1,29 @@
-# 0 开发环境
+# Spring Boot页面国际化
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
 
-# 1 检查配置
+## 1 检查配置
 
 确保**File -> Settings... -> Editor -> File Encodings** 配置中编码为**UTF-8**，否则后续会出现乱码
 
 ![image-20240327161749978](./assets/16-Spring%20Boot%E9%A1%B5%E9%9D%A2%E5%9B%BD%E9%99%85%E5%8C%96.assets/image-20240327161749978.png)
 
-# 2 安装插件
+## 2 安装插件
 
 安装**Resource Bundle Editor**插件后，Resource Bundle就可以可视化编程了
 
 ![image-20240327164847205](./assets/16-Spring%20Boot%E9%A1%B5%E9%9D%A2%E5%9B%BD%E9%99%85%E5%8C%96.assets/image-20240327164847205.png)
 
-# 3 新建配置文件
+## 3 新建配置文件
 
-## 3.1 resources下新建i18n目录
+### 3.1 resources下新建i18n目录
 
 其来源是英文单词 internationalization的首末字符i和n，18为中间的字符数，是“国际化”的简称
 
-## 3.2 i18n下新建配置文件
+### 3.2 i18n下新建配置文件
 
 新建**login.properties**国际化默认配置文件，再新建**login_zh_CN.properties**中文配置文件，此时，系统会自动识别到国际化配置，将文件合并目录并切换到国际化视图。
 
@@ -35,7 +37,7 @@
 
 ![image-20240327165716358](./assets/16-Spring%20Boot%E9%A1%B5%E9%9D%A2%E5%9B%BD%E9%99%85%E5%8C%96.assets/image-20240327165716358.png)
 
-## 3.3 编写配置文件
+### 3.3 编写配置文件
 
 打开其中一个配置文件，切换到**Resource Bundle**视图，点击**+**，即可添加配置
 
@@ -58,7 +60,7 @@ login.password=密码
 login.username=用户名
 ~~~
 
-# 4 配置yml
+## 4 配置yml
 
 ~~~yml
 spring:
@@ -66,9 +68,9 @@ spring:
     basename: i18n.login
 ~~~
 
-# 5 页面国际化
+## 5 页面国际化
 
-## 5.1 引入依赖
+### 5.1 引入依赖
 
 ~~~xml
         <dependency>
@@ -77,7 +79,7 @@ spring:
         </dependency>
 ~~~
 
-## 5.2 新建登录页
+### 5.2 新建登录页
 
 **resources**目录下新建**templates**目录，再新建**login.html**
 
@@ -158,7 +160,7 @@ spring:
 </html>
 ~~~
 
-## 5.3 新建Controller
+### 5.3 新建Controller
 
 ~~~java
 @Controller
@@ -171,7 +173,7 @@ public class LoginController {
 }
 ~~~
 
-## 5.4 新建配置类
+### 5.4 新建配置类
 
 页面能够实现国际化，是通过**Locale**区域信息对象来实现的。
 
@@ -219,7 +221,7 @@ public class GlobalLocaleResolver implements LocaleResolver {
 }
 ~~~
 
-## 5.5 测试
+### 5.5 测试
 
 启动服务，浏览器访问127.0.0.1:8090/login.html
 
@@ -235,9 +237,9 @@ public class GlobalLocaleResolver implements LocaleResolver {
 
 页面可正常切换中英文，测试通过。
 
-# 7 返回信息国际化
+## 7 返回信息国际化
 
-## 7.1 新建工具类
+### 7.1 新建工具类
 
 ~~~java
 public class I18nUtils {
@@ -252,7 +254,7 @@ public class I18nUtils {
 }
 ~~~
 
-## 7.2 新建Service
+### 7.2 新建Service
 
 ~~~java
 @Service
@@ -264,7 +266,7 @@ public class UserService {
 }
 ~~~
 
-## 7.3 新建Controller
+### 7.3 新建Controller
 
 ~~~java
 @RestController
@@ -281,7 +283,7 @@ public class UserController {
 }
 ~~~
 
-## 7.4 测试
+### 7.4 测试
 
 启动服务，Postman请求，默认中文如下：
 
@@ -305,15 +307,15 @@ public class UserController {
 
 根据传入的地区信息，返回对应语言的提示信息，测试通过。
 
-# 8 返回信息拼接参数
+## 8 返回信息拼接参数
 
 上面我们正常返回了中英文的用户名或密码错误，现在升级一下，返回类似 xxx用户名或密码错误
 
-## 8.1 调整配置文件
+### 8.1 调整配置文件
 
 ![image-20240328234758259](./assets/16-Spring%20Boot%E9%A1%B5%E9%9D%A2%E5%9B%BD%E9%99%85%E5%8C%96.assets/image-20240328234758259.png)
 
-## 8.2 调整工具类
+### 8.2 调整工具类
 
 ~~~java
 public class I18nUtils {
@@ -336,7 +338,7 @@ public class I18nUtils {
 }
 ~~~
 
-## 8.3 调整Service
+### 8.3 调整Service
 
 ~~~java
 @Service
@@ -352,7 +354,7 @@ public class UserService {
 }
 ~~~
 
-## 8.4 调整Controller
+### 8.4 调整Controller
 
 ~~~java
 @RestController
@@ -374,7 +376,7 @@ public class UserController {
 }
 ~~~
 
-## 8.5 测试
+### 8.5 测试
 
 启动服务，Postman请求，中文如下：
 

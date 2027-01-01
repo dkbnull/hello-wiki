@@ -1,22 +1,24 @@
-# 0. 开发环境
+# Spring Boot整合Logback记录日志
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2019.1.2
 - JDK：1.8.0_211
 - Spring Boot：2.1.1.RELEASE
 
-# 1. Logback简介
+## 1. Logback简介
 
 Logback是由log4j创始人设计的又一个开源日志组件。logback当前分成三个模块：logback-core,logback- classic和logback-access。logback-core是其它两个模块的基础模块。logback-classic是log4j的一个 改良版本。此外logback-classic完整实现SLF4J API使你可以很方便地更换成其它日志系统如log4j或JDK14 Logging。logback-access访问模块与Servlet容器集成提供通过Http来访问日志的功能。 
 
-# 2. Spring Boot集成Logback
+## 2. Spring Boot集成Logback
 
 Spring Boot内部集成了LogBack日志依赖，并且Spring Boot默认使用LogBack记录日志信息，默认根据base.xml配置内容来输出到控制台和文件之中。
 
-## 2.1 新建logback-spring.xml
+### 2.1 新建logback-spring.xml
 
 **resources目录下新建logback-spring.xml**
 
-这里也可以新建logback.xml，但是官方推荐使用logback-spring.xml，因为带spring后缀的xml文件可以使用<springProfile>标签。
+这里也可以新建logback.xml，但是官方推荐使用logback-spring.xml，因为带spring后缀的xml文件可以使用`<springProfile>`标签。
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -61,7 +63,7 @@ Spring Boot内部集成了LogBack日志依赖，并且Spring Boot默认使用Log
 </configuration>
 ~~~
 
-## 2.2 新建控制器类
+### 2.2 新建控制器类
 
 ~~~java
 package cn.wbnull.springbootdemo.controller;
@@ -82,7 +84,7 @@ public class GatewayController {
 }
 ~~~
 
-## 2.3 测试
+### 2.3 测试
 
 运行Spring Boot程序，控制台打印日志如下
 
@@ -95,9 +97,9 @@ public class GatewayController {
 参数：Hello World
 ~~~
 
-# 3. 彩色日志
+## 3. 彩色日志
 
-## 3.1 修改logback-spring.xml
+### 3.1 修改logback-spring.xml
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -154,7 +156,7 @@ public class GatewayController {
 </configuration>
 ~~~
 
-## 3.2 测试
+### 3.2 测试
 
 ![1562768991245](./assets/09-Spring%20Boot整合Logback记录日志.assets/1562768991245.png)
 

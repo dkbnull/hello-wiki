@@ -1,4 +1,6 @@
-# 0. 开发环境
+# Spring Boot使用Schedule实现定时任务
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -8,7 +10,7 @@
 
   <br>
 
-# 1. 简单定时任务
+## 1. 简单定时任务
 
 对于一些比较简单的定时任务，比如固定时间间隔执行固定方法，在标准Java方法上注解<font color="#FF0000">@Scheduled</font>即可
 
@@ -75,7 +77,7 @@ public class SpringBootDemoApplication {
 
 这里因为我们在ScheduledTask类创建了三个定时任务，@Scheduled默认是不并发执行的，因此我们先注释掉其他，分别进行测试。
 
-## 1.1 @Scheduled(cron = "0/10 * * * * ?")
+### 1.1 @Scheduled(cron = "0/10 * * * * ?")
 
 ~~~java
 package cn.wbnull.springbootdemo.schedule;
@@ -139,7 +141,7 @@ public class ScheduledTask {
 
 <font color="#FF0000">注意：@Scheduled(cron = "0/10 * * * * ?")控制的每10秒执行一次的定时任务，是每10秒整执行一次，即一分钟内，如果当前秒数能够整除10，则执行定时任务，或理解为每分钟0秒开始执行，10秒后执行下一次，执行完一分钟后，再从0秒开始。即只会在10s，20s，30s...的时候执行，如果配置定时任务@Scheduled(cron = "0/7 * * * * ?")这种，则只会在0s，7s，14s...的时候执行。</font>
 
-## 1.2 @Scheduled(fixedRate = 10000)
+### 1.2 @Scheduled(fixedRate = 10000)
 
 ~~~java
 package cn.wbnull.springbootdemo.schedule;
@@ -201,7 +203,7 @@ public class ScheduledTask {
 
 如果业务代码执行时间大于定时任务间隔时间，则上一次任务执行结束后，下一次任务会立即执行（不会等待完整间隔时间）。
 
-## 1.3 @Scheduled(fixedDelay = 10000)
+### 1.3 @Scheduled(fixedDelay = 10000)
 
 ~~~java
 package cn.wbnull.springbootdemo.schedule;
@@ -265,15 +267,15 @@ public class ScheduledTask {
 
 不过，一般大家在使用定时任务时，都是定时任务时间间隔大于业务代码执行时间。
 
-## 1.4 多说一点
+### 1.4 多说一点
 
 <font color="#FF0000">对于固定时间执行的定时任务，比如每天凌晨4点执行，只能使用**cron表达式**的方式</font>
 
 <br>
 
-# 2. cron表达式
+## 2. cron表达式
 
-## 2.1 cron表达式格式
+### 2.1 cron表达式格式
 
 <font color="#FF0000">**cron表达式格式：秒 分 时 日 月 星期 年（可选）**</font>
 
@@ -307,7 +309,7 @@ public class ScheduledTask {
 
 9、**#**：表示该月第几个星期X。例6#3表示该月第三个周五。
 
-## 2.2 示例值
+### 2.2 示例值
 
 0 * * * * ?	每分钟触发
 
@@ -331,7 +333,7 @@ public class ScheduledTask {
 
 <br>
 
-# 3. 配置定时任务 
+## 3. 配置定时任务
 
 对于上面那些简单的定时任务，定时任务的cron表达式写死在代码里，如果要改动表达式，需要修改代码，重新打包发布，比较麻烦。因此，我们可以把cron表达式配置在配置文件中，然后程序读取配置，当需要修改表达式时，只需要修改配置文件即可。
 
@@ -395,7 +397,7 @@ demo:
 
 <br>
 
-# 4. 动态修改定时任务
+## 4. 动态修改定时任务
 
 对于有些情况，我们需要在代码中，通过方法动态修改定时任务cron表达式
 
@@ -479,7 +481,7 @@ public class ScheduledTaskV2 implements SchedulingConfigurer {
 
 <br>
 
-# 5. 并发执行定时任务
+## 5. 并发执行定时任务
 
 回到我们 **1. 简单定时任务** 中创建的三个定时任务，当时因为@Scheduled默认是不并发执行的，所以我们先注释掉了其他定时任务，分别进行的测试。
 

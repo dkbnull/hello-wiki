@@ -1,10 +1,12 @@
+# Windows-Linux环境下Spring Boot启动和关闭脚本
+
 如果我们Spring Boot服务直接部署在Windows或Linux环境下，如果我们启动或关闭服务，需要频繁手敲命令，很不方便。
 
 此时，我们可以编写启动脚本来对服务进行控制
 
-# Windows
+## Windows
 
-## 启动脚本
+### 启动脚本
 
 **startup.bat**
 
@@ -17,7 +19,7 @@ java -jar spring-boot-demo.jar --server.config=application.yml
 @pause
 ~~~
 
-## 关闭脚本
+### 关闭脚本
 
 **shutdown.bat**
 
@@ -31,7 +33,7 @@ for /f "tokens=1-5" %%i in ('netstat -ano^|findstr ":%port%"') do (
 )
 ~~~
 
-## 重启脚本
+### 重启脚本
 
 **restart.bat**
 
@@ -64,9 +66,9 @@ exit
 @pause
 ~~~
 
-# Linux
+## Linux
 
-## 启动/重启脚本
+### 启动/重启脚本
 
 **startup.sh**
 
@@ -141,7 +143,7 @@ else
 fi
 ~~~
 
-## 关闭脚本
+### 关闭脚本
 
 **shutdown.sh**
 

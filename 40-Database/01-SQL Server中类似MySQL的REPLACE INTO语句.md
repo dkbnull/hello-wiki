@@ -1,6 +1,8 @@
+# SQL Server中类似MySQL的REPLACE INTO语句
+
 SQL Server中，没有MySQL中的REPLACE INTO语句，可以通过以下两种方法实现
 
-# 使用 `MERGE` 语句
+## 使用 `MERGE` 语句
 
 `MERGE` 语句能根据条件执行插入或更新操作，语法如下：
 
@@ -27,7 +29,7 @@ WHEN NOT MATCHED THEN
     VALUES (source.mchId, source.mchName);
 ```
 
-# 使用 `UPDATE` + `INSERT` 组合
+## 使用 `UPDATE` + `INSERT` 组合
 
 即通过不存在时插入数据，存在时更新数据的方法来实现（insert when/where not exists），语法如下：
 

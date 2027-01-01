@@ -1,9 +1,11 @@
-# 0 开发环境
+# Spring Boot整合Redis
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
 
-# 1 导入依赖
+## 1 导入依赖
 
 ~~~xml
 <dependency>
@@ -12,7 +14,7 @@
 </dependency>
 ~~~
 
-# 2 配置连接
+## 2 配置连接
 
 ~~~yml
 spring:
@@ -23,9 +25,9 @@ spring:
 
 代码中默认host是localhost，默认port是6379
 
-# 3 测试
+## 3 测试
 
-## 3.1 新建启动类
+### 3.1 新建启动类
 
 ~~~java
 @SpringBootApplication
@@ -37,7 +39,7 @@ public class RedisApplication {
 }
 ~~~
 
-## 3.2 新建测试类
+### 3.2 新建测试类
 
 ~~~java
 @SpringBootTest(classes = RedisApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -54,7 +56,7 @@ public class RedisApplicationTest {
 }
 ~~~
 
-## 3.3 测试
+### 3.3 测试
 
 启动测试类，成功保存并取出打印
 
@@ -66,11 +68,11 @@ public class RedisApplicationTest {
 
 ![image-20240316155340961](./assets/15-Spring%20Boot%E6%95%B4%E5%90%88Redis.assets/image-20240316155340961.png)
 
-# 4 对象序列化
+## 4 对象序列化
 
 <font color='red'>**在开发中，所有的对象存储到Redis中都需序列化**</font>
 
-## 4.1 新建UserModel
+### 4.1 新建UserModel
 
 ~~~java
 /**
@@ -86,7 +88,7 @@ public class UserModel {
 }
 ~~~
 
-## 4.2 调整测试类
+### 4.2 调整测试类
 
 ~~~java
     @Test
@@ -97,13 +99,13 @@ public class UserModel {
     }
 ~~~
 
-## 4.3 测试
+### 4.3 测试
 
 启动测试类，程序报错
 
 ![image-20240316163153329](./assets/15-Spring%20Boot%E6%95%B4%E5%90%88Redis.assets/image-20240316163153329.png)
 
-## 4.4 调整UserModel
+### 4.4 调整UserModel
 
 ~~~java
 @Data
@@ -116,7 +118,7 @@ public class UserModel implements Serializable {
 }
 ~~~
 
-## 4.5 测试
+### 4.5 测试
 
 再次启动测试类，数据成功保存并取出打印
 
@@ -126,7 +128,7 @@ public class UserModel implements Serializable {
 
 然后针对前面所说的数据乱码问题，我们可以自定义RedisTemplate
 
-# 5 自定义RedisTemplate
+## 5 自定义RedisTemplate
 
 ~~~java
 @Configuration
@@ -165,9 +167,9 @@ public class RedisConfig {
 }
 ~~~
 
-# 6 测试
+## 6 测试
 
-## 6.1 调整测试类
+### 6.1 调整测试类
 
 ~~~java
 @SpringBootTest(classes = RedisApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -185,7 +187,7 @@ public class RedisApplicationTest {
 }
 ~~~
 
-## 6.2 测试
+### 6.2 测试
 
 Redis客户端中执行**flushdb**清空数据，再次执行刚才的测试类，客户端中查看数据，数据保存成功，且无乱码
 
@@ -195,7 +197,7 @@ Redis客户端中执行**flushdb**清空数据，再次执行刚才的测试类�
 
 通常，我们会自定义工具类，后续操作数据都通过工具类来处理。
 
-# 7 自定义工具类
+## 7 自定义工具类
 
 ~~~java
 @Component
@@ -785,9 +787,9 @@ public class RedisUtils {
 }
 ~~~
 
-# 8 测试
+## 8 测试
 
-## 8.1 调整测试类
+### 8.1 调整测试类
 
 ~~~java
 @SpringBootTest(classes = RedisApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -804,7 +806,7 @@ public class RedisApplicationTest {
 }
 ~~~
 
-## 8.2 测试
+### 8.2 测试
 
 启动测试类，成功保存并取出打印
 

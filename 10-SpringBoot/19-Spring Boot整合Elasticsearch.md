@@ -1,4 +1,6 @@
-# 0 开发环境
+# Spring Boot整合Elasticsearch
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
@@ -6,9 +8,9 @@
 - Kibana：7.17.18
 - elasticsearch-head：5.0.0
 
-# 1 安装服务
+## 1 安装服务
 
-## 1.1 安装Elasticsearch
+### 1.1 安装Elasticsearch
 
 下载地址：[https://www.elastic.co/cn/downloads/past-releases/elasticsearch-7-17-18](https://www.elastic.co/cn/downloads/past-releases/elasticsearch-7-17-18)
 
@@ -22,7 +24,7 @@
 
 ![image-20240407195531067](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407195531067.png)
 
-## 1.2 安装Kibana
+### 1.2 安装Kibana
 
 *本教程中非必须*
 
@@ -50,7 +52,7 @@ i18n.locale: "zh-CN"
 
 ![image-20240407195940109](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407195940109.png)
 
-## 1.3 安装elasticsearch-head
+### 1.3 安装elasticsearch-head
 
 *本教程中非必须*
 
@@ -83,7 +85,7 @@ http.cors.allow-origin: "*"
 
 ![image-20240407200336361](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407200336361.png)
 
-# 2 引入依赖
+## 2 引入依赖
 
 ~~~xml
 <dependency>
@@ -125,7 +127,7 @@ http.cors.allow-origin: "*"
 </properties>
 ~~~
 
-# 3 新建配置文件
+## 3 新建配置文件
 
 参考文档：
 
@@ -150,15 +152,15 @@ public class EsClientConfig {
 }
 ~~~
 
-# 4 测试
+## 4 测试
 
-## 4.1 启动elasticsearch
+### 4.1 启动elasticsearch
 
-## 4.2 启动elasticsearch-head
+### 4.2 启动elasticsearch-head
 
 非必须，可视化界面，方便查看
 
-## 4.3 新建测试类 - 创建索引
+### 4.3 新建测试类 - 创建索引
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -189,7 +191,7 @@ public class ElasticsearchApplicationTest {
 
 ![image-20240407193541206](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407193541206.png)
 
-## 4.4 调整测试类 - 查询索引
+### 4.4 调整测试类 - 查询索引
 
 我们也可以通过代码获取索引信息
 
@@ -220,7 +222,7 @@ public class ElasticsearchApplicationTest {
 GetIndexResponse: {"test_index":{"aliases":{},"mappings":{},"settings":{"index":{"number_of_shards":"1","number_of_replicas":"1","routing":{"allocation":{"include":{"_tier_preference":"data_content"}}},"provided_name":"test_index","creation_date":"1712489702602","uuid":"J4kqrjj2TBCHamBa8iMoYA","version":{"created":"7171899"}}}}}
 ~~~
 
-# 5 新建实体类
+## 5 新建实体类
 
 ~~~java
 @Data
@@ -234,9 +236,9 @@ public class UserModel {
 }
 ~~~
 
-# 6 测试
+## 6 测试
 
-## 6.1 创建文档
+### 6.1 创建文档
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -276,7 +278,7 @@ IndexResponse: {"_id":"1","_index":"test_index","_primary_term":1,"result":"crea
 
 ![image-20240407201557916](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407201557916.png)
 
-## 6.2 查询文档
+### 6.2 查询文档
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -326,7 +328,7 @@ GetResponse: {"_index":"test_index","found":true,"_id":"1","_primary_term":1,"_s
 {"username":"张三","password":"zhangsan"}
 ~~~
 
-## 6.3 更新文档
+### 6.3 更新文档
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -364,7 +366,7 @@ UpdateResponse: {"_id":"1","_index":"test_index","_primary_term":1,"result":"upd
 
 ![image-20240407205339958](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407205339958.png)
 
-## 6.4 删除文档
+### 6.4 删除文档
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -399,7 +401,7 @@ DeleteResponse: {"_id":"1","_index":"test_index","_primary_term":1,"result":"del
 
 ![image-20240407205813360](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407205813360.png)
 
-## 6.5 批量插入
+### 6.5 批量插入
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -437,7 +439,7 @@ public class ElasticsearchApplicationTest {
 
 ![image-20240407234403586](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240407234403586.png)
 
-## 6.6 分词查询
+### 6.6 分词查询
 
 ~~~java
 @SpringBootTest(classes = ElasticsearchApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -473,7 +475,7 @@ public class ElasticsearchApplicationTest {
 
 ![image-20240408010240354](./assets/19-Spring%20Boot%E6%95%B4%E5%90%88Elasticsearch.assets/image-20240408010240354.png)
 
-## 6.7 精确匹配
+### 6.7 精确匹配
 
 这里，因为我们没有分词器，所以查询字段需要加上keyword字段
 
@@ -511,7 +513,7 @@ public class ElasticsearchApplicationTest {
 [Hit: {"_index":"test_index","_id":"2","_score":4.2096553,"_type":"_doc","_source":"UserModel(username=张三1, password=zhangsan1)"}]
 ~~~
 
-## 6.8 组合查询
+### 6.8 组合查询
 
 ~~~java
     @Test
@@ -550,7 +552,7 @@ public class ElasticsearchApplicationTest {
 [Hit: {"_index":"test_index","_id":"2","_score":4.2096553,"_type":"_doc","_source":"UserModel(username=张三1, password=zhangsan1)"}, Hit: {"_index":"test_index","_id":"3","_score":4.2096553,"_type":"_doc","_source":"UserModel(username=张三2, password=zhangsan2)"}]
 ~~~
 
-## 6.9 模糊查询
+### 6.9 模糊查询
 
 ~~~java
     @Test
@@ -577,7 +579,7 @@ public class ElasticsearchApplicationTest {
 [Hit: {"_index":"test_index","_id":"21","_score":4.2096553,"_type":"_doc","_source":"UserModel(username=张三20, password=zhangsan20)"}, Hit: {"_index":"test_index","_id":"11","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三10, password=zhangsan10)"}, Hit: {"_index":"test_index","_id":"22","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三21, password=zhangsan21)"}, Hit: {"_index":"test_index","_id":"23","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三22, password=zhangsan22)"}, Hit: {"_index":"test_index","_id":"24","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三23, password=zhangsan23)"}, Hit: {"_index":"test_index","_id":"25","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三24, password=zhangsan24)"}, Hit: {"_index":"test_index","_id":"26","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三25, password=zhangsan25)"}, Hit: {"_index":"test_index","_id":"27","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三26, password=zhangsan26)"}, Hit: {"_index":"test_index","_id":"28","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三27, password=zhangsan27)"}, Hit: {"_index":"test_index","_id":"29","_score":3.7886896,"_type":"_doc","_source":"UserModel(username=张三28, password=zhangsan28)"}]
 ~~~
 
-## 6.10 根据ID查询
+### 6.10 根据ID查询
 
 ~~~java
     @Test
@@ -603,7 +605,7 @@ public class ElasticsearchApplicationTest {
 [Hit: {"_index":"test_index","_id":"1","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三0, password=zhangsan0)"}, Hit: {"_index":"test_index","_id":"2","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三1, password=zhangsan1)"}, Hit: {"_index":"test_index","_id":"3","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三2, password=zhangsan2)"}]
 ~~~
 
-## 6.11 范围查询
+### 6.11 范围查询
 
 ~~~java
     @Test
@@ -631,7 +633,7 @@ public class ElasticsearchApplicationTest {
 [Hit: {"_index":"test_index","_id":"11","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三10, password=zhangsan10)"}, Hit: {"_index":"test_index","_id":"12","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三11, password=zhangsan11)"}, Hit: {"_index":"test_index","_id":"13","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三12, password=zhangsan12)"}, Hit: {"_index":"test_index","_id":"14","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三13, password=zhangsan13)"}, Hit: {"_index":"test_index","_id":"15","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三14, password=zhangsan14)"}, Hit: {"_index":"test_index","_id":"16","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三15, password=zhangsan15)"}]
 ~~~
 
-## 6.12 通配符查询
+### 6.12 通配符查询
 
 ~~~java
     @Test
@@ -658,7 +660,7 @@ public class ElasticsearchApplicationTest {
 [Hit: {"_index":"test_index","_id":"10","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三9, password=zhangsan9)"}, Hit: {"_index":"test_index","_id":"20","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三19, password=zhangsan19)"}, Hit: {"_index":"test_index","_id":"30","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三29, password=zhangsan29)"}, Hit: {"_index":"test_index","_id":"40","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三39, password=zhangsan39)"}, Hit: {"_index":"test_index","_id":"50","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三49, password=zhangsan49)"}, Hit: {"_index":"test_index","_id":"60","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三59, password=zhangsan59)"}, Hit: {"_index":"test_index","_id":"70","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三69, password=zhangsan69)"}, Hit: {"_index":"test_index","_id":"80","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三79, password=zhangsan79)"}, Hit: {"_index":"test_index","_id":"90","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三89, password=zhangsan89)"}, Hit: {"_index":"test_index","_id":"100","_score":1.0,"_type":"_doc","_source":"UserModel(username=张三99, password=zhangsan99)"}]
 ~~~
 
-## 6.13 前缀匹配查询
+### 6.13 前缀匹配查询
 
 ~~~java
     @Test

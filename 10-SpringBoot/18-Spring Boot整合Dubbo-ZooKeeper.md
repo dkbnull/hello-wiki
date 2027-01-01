@@ -1,13 +1,15 @@
-# 0 开发环境
+# Spring Boot整合Dubbo-ZooKeeper
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
   - ZooKeeper：3.9.2
 - Dubbo-Admin：0.6.0
 
-# 1 安装ZooKeeper
+## 1 安装ZooKeeper
 
-## 1.1 下载压缩包
+### 1.1 下载压缩包
 
 下载地址：[https://zookeeper.apache.org/releases.html](https://zookeeper.apache.org/releases.html)
 
@@ -19,15 +21,15 @@
 
 ![image-20240322170239124](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240322170239124.png)
 
-## 1.2 下载完成后解压
+### 1.2 下载完成后解压
 
-## 1.3 新建data、log目录
+### 1.3 新建data、log目录
 
 在安装根目录下新建**data**文件夹和**log**文件夹
 
 ![image-20240322192343778](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240322192343778.png)
 
-## 1.4 修改zoo.cfg
+### 1.4 修改zoo.cfg
 
 进入**conf**目录，将**zoo_sample.cfg**文件，复制一份，重命名为**zoo.cfg**
 
@@ -37,7 +39,7 @@
 
 ![image-20240322192827866](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240322192827866.png)
 
-## 1.5 启动服务端
+### 1.5 启动服务端
 
 进入**bin**目录，双击**zkServer.cmd**，启动服务端程序
 
@@ -47,7 +49,7 @@
 
 ![image-20240322193438940](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240322193438940.png)
 
-## 1.6 启动客户端
+### 1.6 启动客户端
 
 双击**zkCli.cmd**，启动客户端程序
 
@@ -55,7 +57,7 @@
 
 ![image-20240322193704085](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240322193704085.png)
 
-## 1.7 测试
+### 1.7 测试
 
 在客户端页面，可以使用linux命令进行操作
 
@@ -72,21 +74,21 @@ get /test
 
 ![image-20240322175811172](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240322175811172.png)
 
-# 2 安装Dubbo-Admin
+## 2 安装Dubbo-Admin
 
 Dubbo其实是一个jar，能够帮助Java程序连接到ZooKeeper，并利用ZooKeeper消费、提供服务。
 
 为了让用户更好的管理监控众多的Dubbo服务，官方提供了一个可视化的监控程序Dubbo-Admin。**该监控程序不安装并不影响Dubbo的使用。**
 
-## 2.1 下载压缩包
+### 2.1 下载压缩包
 
 下载地址：[https://github.com/apache/dubbo-admin/releases](https://github.com/apache/dubbo-admin/releases)
 
 ![image-20240323002450144](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240323002450144.png)
 
-## 2.2 下载完成后解压
+### 2.2 下载完成后解压
 
-## 2.3 修改application.properties
+### 2.3 修改application.properties
 
 进入**dubbo-admin-server\src\main\resources**目录，修改**application.properties**，设置zookeeper地址**dubbo.registry.address**
 
@@ -126,7 +128,7 @@ dubbo.registry.address=${admin.registry.address}
 #
 ~~~
 
-## 2.4 打包dubbo-admin
+### 2.4 打包dubbo-admin
 
 根目录下执行Maven打包命令
 
@@ -138,7 +140,7 @@ mvn clean package -Dmaven.test.skip=true
 
 ![image-20240323011020688](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240323011020688.png)
 
-## 2.5 启动dubbo-admin
+### 2.5 启动dubbo-admin
 
 进入**dubbo-admin-server\target**，启动**dubbo-admin-server-0.6.0.jar**服务
 
@@ -150,7 +152,7 @@ java -jar dubbo-admin-server-0.6.0.jar
 
 ![image-20240323011745572](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240323011745572.png)
 
-## 2.6 测试
+### 2.6 测试
 
 浏览器访问**127.0.0.1:38080**
 
@@ -160,11 +162,11 @@ java -jar dubbo-admin-server-0.6.0.jar
 
 ![image-20240323012338984](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240323012338984.png)
 
-# 3 新建服务提供者
+## 3 新建服务提供者
 
 新建module **spring-boot-dubbo-provider**
 
-## 3.1 导入依赖
+### 3.1 导入依赖
 
 ~~~xml
         <!--    dubbo    -->
@@ -206,7 +208,7 @@ java -jar dubbo-admin-server-0.6.0.jar
         </dependency>
 ~~~
 
-## 3.2 配置dubbo
+### 3.2 配置dubbo
 
 ~~~yml
 #访问端口
@@ -225,7 +227,7 @@ dubbo:
     base-packages: cn.wbnull.springbootdemo.service
 ~~~
 
-## 3.3 新建服务
+### 3.3 新建服务
 
 ~~~java
 package cn.wbnull.springbootdemo.service;
@@ -259,7 +261,7 @@ public class UserInfoServiceImpl implements UserInfoService {
 
 **注意：@Service在dubbo包下也有一个，不要用错了**
 
-## 3.4 测试
+### 3.4 测试
 
 启动服务，服务启动成功后，可以在Dubbo-Admin中看到注册的服务
 
@@ -269,15 +271,15 @@ public class UserInfoServiceImpl implements UserInfoService {
 
 ![image-20240326092606441](./assets/18-Spring%20Boot%E6%95%B4%E5%90%88Dubbo+ZooKeeper.assets/image-20240326092606441.png)
 
-# 4 新建服务消费者
+## 4 新建服务消费者
 
 新建module **spring-boot-dubbo-consumer**
 
-## 4.1 导入依赖
+### 4.1 导入依赖
 
 **与3.1中服务提供者spring-boot-dubbo-provider导入依赖包相同**
 
-## 4.2 配置dubbo
+### 4.2 配置dubbo
 
 ~~~yml
 #访问端口
@@ -293,7 +295,7 @@ dubbo:
     address: zookeeper://127.0.0.1:2181
 ~~~
 
-## 4.3 新建服务
+### 4.3 新建服务
 
 ~~~java
 package cn.wbnull.springbootdemo.service;
@@ -336,7 +338,7 @@ public interface UserInfoService {
 }
 ~~~
 
-## 4.4 测试
+### 4.4 测试
 
 新建测试类
 
@@ -361,7 +363,7 @@ public class DubboConsumerApplicationTest {
 
 至此，服务消费者成功从注册中心中获取到了服务提供者提供的服务，并成功调用其接口。
 
-## 4.5 服务关系
+### 4.5 服务关系
 
 我们再直接启动**spring-boot-dubbo-consumer**服务，服务启动成功后，可以在Dubbo-Admin中看到消费者和提供者的服务调用关系
 

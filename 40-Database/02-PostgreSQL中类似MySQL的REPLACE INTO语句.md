@@ -1,4 +1,6 @@
-# 使用 `INSERT ... ON CONFLICT`
+# PostgreSQL中类似MySQL的REPLACE INTO语句
+
+## 使用 `INSERT ... ON CONFLICT`
 
 PostgreSQL 提供了 **UPSERT** 功能（`INSERT ... ON CONFLICT`），支持在唯一键冲突时更新数据，语法如下：
 
@@ -25,7 +27,7 @@ ON CONFLICT(id) DO UPDATE SET
 	remark = :remark
 ```
 
-# 手动实现 `DELETE + INSERT`
+## 手动实现 `DELETE + INSERT`
 
 如果需完全删除旧行并插入新行（完全模拟 MySQL 的 `REPLACE INTO`），可显式使用事务：
 

@@ -1,15 +1,17 @@
-# 0 开发环境
+# Spring Boot引入外部jar包并打包
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
 
-# 1 放置jar
+## 1 放置jar
 
 将需要引入的jar放置到项目中
 
 ![1712416754161](./assets/17-Spring Boot引入外部jar包并打包.assets/1712416754161.png)
 
-# 2 引入依赖
+## 2 引入依赖
 
 ~~~xml
 <!-- groupId artifactId version 可以随便写 -->
@@ -25,11 +27,11 @@
 </dependency>
 ~~~
 
-# 3 测试
+## 3 测试
 
 新建 application.yml和Spring Boot启动类
 
-## 3.1 新建测试类
+### 3.1 新建测试类
 
 ~~~java
 @RestController
@@ -45,7 +47,7 @@ public class LoginController {
 }
 ~~~
 
-## 3.2 测试
+### 3.2 测试
 
 浏览器访问127.0.0.1:8090/login，返回结果如下
 
@@ -55,7 +57,7 @@ public class LoginController {
 
 但这仅仅是引入到项目中，打包的时候不会将该外部jar打包到spring boot的jar/war包中。还需如下配置
 
-# 4 配置打包规则
+## 4 配置打包规则
 
 ~~~xml
 <build>
@@ -72,7 +74,7 @@ public class LoginController {
 </build>
 ~~~
 
-# 5 测试
+## 5 测试
 
 maven打包，使用压缩方式打开jar包，**BOOT-INF\lib**目录下包含systemPath指定的依赖
 

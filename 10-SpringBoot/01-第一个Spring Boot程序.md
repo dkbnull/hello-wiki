@@ -1,8 +1,10 @@
+# 第一个Spring Boot程序
+
 相信使用过Spring MVC框架的小伙伴，都感受过其繁琐的配置。过于细分的配置和与Servlet API的强耦合，使得无论开发还是部署都会费时费力，且容易出现问题。在此基础上，Spring Boot应运而生。
 
 使用Spring Boot可以让我们快速创建一个基于Spring框架的项目，而这个项目，只需要极少的配置。 
 
-# Spring Boot核心功能
+## Spring Boot核心功能
 
 **Spring Boot主要有以下核心功能：**
 
@@ -36,7 +38,7 @@ Spring Boot实现了自动配置，降低了项目搭建复杂度，包含一整
 
 
 
-# 第一个Spring Boot程序
+## 第一个Spring Boot程序
 
 以IntelliJ IDEA为例。**Create New Project**，选择**Spring Initializr**，Next。
 
@@ -56,7 +58,7 @@ Spring Boot实现了自动配置，降低了项目搭建复杂度，包含一整
 
 第一次创建Spring Boot项目时，系统会下载一些需要的依赖等，耗时较长，下载成功后等以后再新建项目时会很快创建好。
 
-# 项目结构解析
+## 项目结构解析
 
 项目创建成功之后，我们先来看下项目结构。
 
@@ -90,7 +92,7 @@ public class GatewayController {
 
 至此，一个简单的Spring Boot项目就创建成功，并且能够成功访问。
 
-# 项目分析
+## 项目分析
 
 下面，我们来仔细分析下项目。
 

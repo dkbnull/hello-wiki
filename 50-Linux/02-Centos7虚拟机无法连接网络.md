@@ -1,3 +1,5 @@
+# Centos7虚拟机无法连接网络
+
 当使用虚拟机centos系统，ping百度时出现**Name or service not known**，可以考虑网关是否是开启的。
 
 ![clipboard.png](./assets/02-Centos7虚拟机无法连接网络.assets/1707966724100.gif)

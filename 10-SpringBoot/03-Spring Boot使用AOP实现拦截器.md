@@ -1,6 +1,8 @@
+# Spring Boot使用AOP实现拦截器
+
 当我们使用Spring Boot发布后台接口时，如果多个接口存在相同的操作，比如对参数进行非空校验或验签。这些操作都是在具体业务代码之前，如果我们每个接口都进行独立编码，即使我们将验签操作封装成方法，也会有大量重复代码。这时我们可以使用AOP实现拦截器，对参数进行非空校验或验签。
 
-# 引包
+## 引包
 
 首先引包。
 
@@ -14,7 +16,7 @@
 
 aspectjweaver用于引入AOP的相关的注解，如@Aspect、@Pointcut
 
-# 自定义异常类
+## 自定义异常类
 
 新建GlobalException异常类，用于捕捉全局异常。
 
@@ -66,7 +68,7 @@ public class GlobalException extends Exception {
 }
 ~~~
 
-# 全局异常处理器
+## 全局异常处理器
 
 新建全局异常处理器，用户处理捕捉到的异常。
 
@@ -89,7 +91,7 @@ public class GlobalExceptionHandler {
 }
 ~~~
 
-# 自定义AOP
+## 自定义AOP
 
 自定义AOP，对接口入参进行非空校验和验签；并对接口返回参数进行签名。
 
@@ -169,7 +171,7 @@ public class SignAop {
 }
 ~~~
 
-# 控制器
+## 控制器
 
 新建登录接口控制器LoginController
 
@@ -195,7 +197,7 @@ public class LoginController extends BaseController {
 }
 ~~~
 
-# 服务类
+## 服务类
 
 新建登录接口服务类LoginService
 
@@ -226,7 +228,7 @@ public class LoginService {
 }
 ```
 
-# 测试
+## 测试
 
 当传入参数缺少时，接口自动提示（未进入AOP）：
 
@@ -244,7 +246,7 @@ public class LoginService {
 
 ![1656736165722](./assets/03-Spring%20Boot使用AOP实现拦截器.assets/1656736165722.png)
 
-# 日志记录
+## 日志记录
 
 增加日志记录，更方便直观的查看代码执行顺序。
 

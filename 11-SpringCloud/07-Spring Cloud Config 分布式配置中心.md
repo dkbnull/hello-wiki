@@ -1,8 +1,10 @@
+# Spring Cloud Config 分布式配置中心
+
 在Spring Boot服务中，我们可以通过设置多个profile来配置不同的`application-{profile}.yml`，然后在启动服务时指定要加载的配置文件`spring.profiles.active={profile}`。
 
 但是在Spring Cloud微服务架构中，这种配置方式不再适用。Spring Cloud对于配置有着更高、更灵活的要求，需要做到统一管理，实时更新，这时我们使用分布式配置中心组件来管理配置，也就是Spring Cloud Config。
 
-# 0. 开发环境
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -12,13 +14,13 @@
 
 - Spring Cloud：Finchley.RELEASE
 
-# 1. Spring Cloud Config简介
+## 1. Spring Cloud Config简介
 
 Spring Cloud Config是一个解决分布式系统的配置管理方案，为分布式系统外部化配置提供了支持，包含Config Server和Config Client两部分，Server提供配置文件存储，对外提供接口以获取配置文件的内容，Client通过接口获取数据，并初始化自己。
 
-# 2. 创建Config Server
+## 2. 创建Config Server
 
-## 2.1 新建Git仓库
+### 2.1 新建Git仓库
 
 新建Git仓库，用于存放配置文件。
 
@@ -45,11 +47,11 @@ version: 1.0
 profile: test
 ~~~
 
-## 2.2 新建Config Server
+### 2.2 新建Config Server
 
 新建Config Server服务**spring-cloud-config-server**
 
-## 2.3 引入依赖
+### 2.3 引入依赖
 
 ~~~xml
         <dependency>
@@ -62,7 +64,7 @@ profile: test
         </dependency>
 ~~~
 
-## 2.4 新建启动类
+### 2.4 新建启动类
 
 **@EnableConfigServer** 注解表示开启配置服务器
 
@@ -83,7 +85,7 @@ public class SpringCloudConfigServerApplication {
 }
 ~~~
 
-## 2.5 新建application.yml
+### 2.5 新建application.yml
 
 ~~~yml
 server:
@@ -111,7 +113,7 @@ spring:
 * spring.cloud.config.server.git.username    访问Git仓库的用户名，公开仓库可不填写
 * spring.cloud.config.server.git.password    访问Git仓库的密码，公开仓库可不填写
 
-## 2.6 测试
+### 2.6 测试
 
 启动spring-cloud-config-server服务，浏览器访问 http://127.0.0.1:8092/springcloudconfig/spring-cloud-config-client/pro ，返回如下
 
@@ -161,7 +163,7 @@ spring:
 
 从Git仓库获取配置成功。
 
-## 2.7 配置文件映射关系
+### 2.7 配置文件映射关系
 
 Http请求地址与配置文件映射关系如下：
 
@@ -179,13 +181,13 @@ Http请求地址与配置文件映射关系如下：
 * {profile}对应于{application}-{profile}的{profile}
 * {label}对应于Git仓库的分支名，默认为master
 
-# 3. 创建Config Client
+## 3. 创建Config Client
 
-## 3.1 新建Config Client
+### 3.1 新建Config Client
 
 新建Config Client服务**spring-cloud-config-client**
 
-## 3.2 引入依赖
+### 3.2 引入依赖
 
 ~~~xml
         <dependency>
@@ -198,7 +200,7 @@ Http请求地址与配置文件映射关系如下：
         </dependency>
 ~~~
 
-## 3.3 新建启动类
+### 3.3 新建启动类
 
 ~~~java
 package cn.wbnull.springcloudconfig;
@@ -215,7 +217,7 @@ public class SpringCloudConfigClientApplication {
 }
 ~~~
 
-## 3.4 新建application.yml
+### 3.4 新建application.yml
 
 ~~~yml
 server:
@@ -224,7 +226,7 @@ server:
     context-path: /springcloudconfig
 ~~~
 
-## 3.5 新建bootstrap.yml
+### 3.5 新建bootstrap.yml
 
 **`Spring Boot服务启动时会加载application.yml/application.properties配置文件，Spring Cloud中有”引导上下文“的概念，引导上下文会加载bootstrap.yml/bootstrap.properties配置文件，即bootstrap.yml/bootstrap.properties会在Spring Boot服务启动之前加载，具有更高的优先级。默认情况下bootstrap.yml/bootstrap.properties中的属性不能被覆盖。`**
 
@@ -245,7 +247,7 @@ spring:
 
 * spring.cloud.config.label    配置Config Server获取的配置文件的{label}
 
-## 3.6 新建控制器类
+### 3.6 新建控制器类
 
 ~~~java
 package cn.wbnull.springcloudconfig.controller;
@@ -272,7 +274,7 @@ public class GatewayController {
 }
 ~~~
 
-## 3.7 测试
+### 3.7 测试
 
 依次启动spring-cloud-config-server、spring-cloud-config-client，浏览器访问 http://127.0.0.1:8093/springcloudconfig/gateway ，返回如下
 

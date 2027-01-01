@@ -1,3 +1,5 @@
+# Java使用JNA方式调用DLL
+
 ## 注意
 
 Java使用JNA方式调用DLL时，需保证JDK位数与DLL位数相同，即，如果你本地JDK版本是64位的，那么必须编译64位版本DLL，才能使用JNA方式来调用

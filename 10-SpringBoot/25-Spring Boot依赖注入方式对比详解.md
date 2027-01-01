@@ -1,3 +1,5 @@
+# Spring Boot依赖注入方式对比详解
+
 > 依赖注入（Dependency Injection，DI）是 Spring 框架的核心特性之一，也是实现 IoC（控制反转）的具体方式。Spring 提供了多种依赖注入方式，每种方式各有优劣。本文系统讲解构造器注入、字段注入、Setter 注入、方法注入的用法与区别，并涵盖 `@Autowired` 与 `@Resource` 的差异、循环依赖问题、最佳实践等内容。
 
 ---

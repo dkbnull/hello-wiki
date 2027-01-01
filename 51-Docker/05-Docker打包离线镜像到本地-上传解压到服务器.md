@@ -1,10 +1,12 @@
-# 1 拉取镜像
+# Docker打包离线镜像到本地-上传解压到服务器
+
+## 1 拉取镜像
 
 ~~~shell
 docker pull mysql:latest
 ~~~
 
-# 2 打包镜像到服务器指定目录
+## 2 打包镜像到服务器指定目录
 
 ~~~shell
 docker save mysql > /root/test/mysql.tar
@@ -12,9 +14,9 @@ docker save mysql > /root/test/mysql.tar
 
 mysql 是镜像名字
 
-# 3 下载打包的mysql.tar文件，并上传到新服务器
+## 3 下载打包的mysql.tar文件，并上传到新服务器
 
-# 4 加载镜像
+## 4 加载镜像
 
 ~~~shell 
 docker load < /usr/local/docker/mysql.tar
@@ -22,7 +24,7 @@ docker load < /usr/local/docker/mysql.tar
 
 ![clipboard](./assets/05-Docker打包离线镜像到本地，上传解压到服务器.assets/1707968343167.png)
 
-# 5 查看加载的镜像
+## 5 查看加载的镜像
 
 ~~~shell
 docker image ls
@@ -32,7 +34,7 @@ docker images
 
 ![clipboard](./assets/05-Docker打包离线镜像到本地，上传解压到服务器.assets/1707968404360.png)
 
-# 6 创建容器
+## 6 创建容器
 
 ~~~shell
 docker run -itd --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql 

@@ -1,3 +1,5 @@
+# Spring Boot整合MyBatis配置多数据源
+
 多数据源即动态数据源，随着项目开发逐渐扩大，单个数据源、单一数据源已经无法满足需求项目的支撑需求。
 
 或是单一数据库无法承载大数据量的访问，需使用多个数据库进行数据的读写分离；
@@ -8,13 +10,13 @@
 
 
 
-# 0 开发环境
+## 0 开发环境
 
 * JDK：1.8
 * Spring Boot：2.1.1.RELEASE
 * MySQL：5.7.13
 
-# 1 引入依赖
+## 1 引入依赖
 
 ~~~xml
 <dependency>
@@ -38,7 +40,7 @@
 </dependency>
 ~~~
 
-# 2 引入数据源
+## 2 引入数据源
 
 ~~~yml
 server:
@@ -65,7 +67,7 @@ mybatis:
 
 ![1709455284298](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709455284298.png)
 
-# 3 配置master库的源连接
+## 3 配置master库的源连接
 
 ~~~java
 @Configuration
@@ -98,7 +100,7 @@ public class MasterDataSourceConfig {
 }
 ~~~
 
-# 4 配置slave库的源连接
+## 4 配置slave库的源连接
 
 ~~~java
 @Configuration
@@ -128,9 +130,9 @@ public class SlaveDataSourceConfig {
 }
 ~~~
 
-# 5 测试
+## 5 测试
 
-## 5.1 新建数据库表
+### 5.1 新建数据库表
 
 ~~~sql
 CREATE SCHEMA `test_master` DEFAULT CHARACTER SET utf8mb4 ;
@@ -161,7 +163,7 @@ INSERT INTO `test_slave`.`user_info` (`id`, `userCode`, `userName`, `password`) 
 INSERT INTO `test_slave`.`user_info` (`id`, `userCode`, `userName`, `password`) VALUES ('4', 'zhouliu', '周六六', 'zhouliu');
 ~~~
 
-## 5.2 新建实体类
+### 5.2 新建实体类
 
 ~~~java
 @Data
@@ -183,7 +185,7 @@ public class UserInfo {
 }
 ~~~
 
-## 5.3 新建Mapper
+### 5.3 新建Mapper
 
 ~~~java
 @Repository
@@ -207,7 +209,7 @@ public interface UserInfoMapper {
 }
 ~~~
 
-## 5.4 新建映射文件
+### 5.4 新建映射文件
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -272,7 +274,7 @@ public interface UserInfoMapper {
 </mapper>
 ~~~
 
-## 5.5 新建Service
+### 5.5 新建Service
 
 ~~~java
 @Service
@@ -321,7 +323,7 @@ public class UserInfoService {
 }
 ~~~
 
-## 5.6 新建Controller
+### 5.6 新建Controller
 
 ~~~java
 @RestController
@@ -368,15 +370,15 @@ public class UserInfoController {
 }
 ~~~
 
-## 5.7 测试
+### 5.7 测试
 
 使用Postman测试，输出结果如下
 
-### 5.8.1 master select
+#### 5.8.1 master select
 
 ![1709454296366](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454296366.png)
 
-### 5.8.2 master insert
+#### 5.8.2 master insert
 
 ![1709454652439](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454652439.png)
 
@@ -384,7 +386,7 @@ public class UserInfoController {
 
 ![1709454673891](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454673891.png)
 
-### 5.8.3 master update
+#### 5.8.3 master update
 
 ![1709454839225](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454839225.png)
 
@@ -392,7 +394,7 @@ public class UserInfoController {
 
 ![1709454855988](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454855988.png)
 
-### 5.8.4 master delete
+#### 5.8.4 master delete
 
 ![1709454900245](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454900245.png)
 
@@ -400,7 +402,7 @@ public class UserInfoController {
 
 ![1709454914507](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709454914507.png)
 
-### 5.8.5 slave select
+#### 5.8.5 slave select
 
 ![1709455099275](./assets/12-Spring%20Boot整合MyBatis配置多数据源.assets/1709455099275.png)
 

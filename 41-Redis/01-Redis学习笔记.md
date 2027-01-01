@@ -1,6 +1,8 @@
-# NoSQL
+# Redis学习笔记
 
-## 什么是NoSQL
+## NoSQL
+
+### 什么是NoSQL
 
 NoSQL = not only sql
 
@@ -8,11 +10,11 @@ NoSQL = not only sql
 
 关系型数据库：表格，行、列记录
 
-## 为什么用NoSQL
+### 为什么用NoSQL
 
 用户的个人信息、地理位置、用户数据等爆发式增长，这些数据类型的存储不需要一个固定的格式，不需要多余的操作就可以横向扩展，就需要用NoSQL数据库。
 
-## 特点
+### 特点
 
 1、方便扩展，数据之间无关系
 
@@ -24,45 +26,45 @@ NoSQL = not only sql
 
 5、一致性
 
-## 四大分类
+### 四大分类
 
-### KV键值对
+#### KV键值对
 
 **Redis**
 
-### 文档型数据库
+#### 文档型数据库
 
 **BSON格式，和JSON一样**
 
 **MongoDB**，一个基于分布式文件存储的数据库，主要用于处理大量的文档，是一个介于关系型数据库和非关系型数据库中间的产品，是非关系型数据库中功能最丰富、最像关系型数据库的产品
 
-### 列存储
+#### 列存储
 
 **HBase**
 
 分布式文件系统
 
-### 图形关系数据库
+#### 图形关系数据库
 
 不是存图形，放的是关系，比如社交网络、广告推荐
 
 **Neo4j**，InfoGrid
 
-# Redis
+## Redis
 
 官网：[https://redis.io/](https://redis.io/)
 
 文档：[https://redis.io/docs/about/](https://redis.io/docs/about/)
 
-# 安装
+## 安装
 
 安装教程：[https://www.runoob.com/redis/redis-install.html](https://www.runoob.com/redis/redis-install.html)
 
-## Windows
+### Windows
 
 下载地址：[https://github.com/tporadowski/redis/releases](https://github.com/tporadowski/redis/releases)
 
-## Linux
+### Linux
 
 ~~~sh
 wget http://download.redis.io/releases/redis-7.2.4.tar.gz
@@ -86,7 +88,7 @@ vi redis.conf
 	daemonize yes
 ~~~
 
-# 用处
+## 用处
 
 1、内存存储、持久化。内存中是断电即失的，所以持久化很必要（机制：rdb、aof）
 
@@ -98,7 +100,7 @@ vi redis.conf
 
 5、计时器、计数器（浏览量）
 
-# 特性
+## 特性
 
 1、多样的数据类型
 
@@ -108,7 +110,7 @@ vi redis.conf
 
 4、事务
 
-# 命令/Redis Key
+## 命令/Redis Key
 
 [https://redis.io/commands/](https://redis.io/commands/)
 
@@ -150,7 +152,7 @@ ttl key
 type key
 ~~~
 
-# 性能测试
+## 性能测试
 
 **redis-benchmark**
 
@@ -168,7 +170,7 @@ redis-benchmark [option] [option value]
 | **-d**              | 以字节的形式指定 SET/GET 值的数据大小      | 2         |
 | **-k**              | 1=keep alive 0=reconnect                   | 1         |
 | **-r**              | SET/GET/INCR 使用随机 key, SADD 使用随机值 |           |
-| **-P**              | 通过管道传输 <numreq> 请求                 | 1         |
+| **-P**              | 通过管道传输 `<numreq>` 请求               | 1         |
 | **-q**              | 强制退出 redis。仅显示 query/sec 值        |           |
 | **--csv**           | 以 CSV 格式输出                            |           |
 | **-l（小写字母L）** | 生成循环，永久执行测试                     |           |
@@ -200,9 +202,9 @@ redis-benchmark -h localhost -p 6379 -c 100 -n 100000
 68540.09 requests per second						#每秒处理68540.09个请求
 ~~~
 
-# 基础知识
+## 基础知识
 
-## Redis默认有16个数据库
+### Redis默认有16个数据库
 
 **redis.conf**中
 
@@ -222,7 +224,7 @@ OK
 (integer) 0
 ~~~
 
-## Redis是单线程的
+### Redis是单线程的
 
 Redis是基于内存操作，CPU不是Redis的性能瓶颈。Redis的瓶颈是根据机器的内存和网络带宽
 
@@ -236,9 +238,9 @@ Redis 不同版本之间采用的线程模型是不一样的，Redis4.0 版本�
 
 核心：Redis将所有的数据全部放在内存中，所以说单线程去操作效率是最高的。多线程会产生CPU上下文切换，耗时。对于内存系统来说，没有上下文切换的效率是最高的。多次读写都是在一个CPU上
 
-# 五大数据类型
+## 五大数据类型
 
-## String/字符串
+### String/字符串
 
 使用场景：value可以是字符串、数字
 
@@ -247,7 +249,7 @@ Redis 不同版本之间采用的线程模型是不一样的，Redis4.0 版本�
 * 粉丝数
 * 对象缓存存储
 
-### 命令
+#### 命令
 
 [https://redis.io/commands/?group=string](https://redis.io/commands/?group=string)
 
@@ -302,7 +304,7 @@ msetnx key value
 getset key value
 ~~~
 
-## List/列表
+### List/列表
 
 基本的数据类型：列表
 
@@ -321,7 +323,7 @@ getset key value
 
 栈：lpush，lpop
 
-### 命令
+#### 命令
 
 [https://redis.io/commands/?group=list](https://redis.io/commands/?group=list)
 
@@ -374,11 +376,11 @@ lset key index value
 linsert key BEFORE|AFTER pivot value
 ~~~
 
-## Set/集合
+### Set/集合
 
 set中的值不能重复
 
-### 命令
+#### 命令
 
 [https://redis.io/commands/?group=set](https://redis.io/commands/?group=set)
 
@@ -420,7 +422,7 @@ sinter key [key ...]
 sunion key [key ...]
 ~~~
 
-## Hash/哈希
+### Hash/哈希
 
 Map集合，本质与String类型没有太大区别，还是一个简单的key-value
 
@@ -428,7 +430,7 @@ Map集合，本质与String类型没有太大区别，还是一个简单的key-v
 
 hash更适合对象的存储；string更适合字符串存储
 
-### 命令
+#### 命令
 
 [https://redis.io/commands/?group=hash](https://redis.io/commands/?group=hash)
 
@@ -473,7 +475,7 @@ hincrby key field increment
 hsetnx key field value
 ~~~
 
-## Zset/有序集合
+### Zset/有序集合
 
 在set基础上，增加了一个值set k1 v1 ，Zset k1 score1 v1
 
@@ -483,7 +485,7 @@ hsetnx key field value
 
 排行榜，取Top N
 
-### 命令
+#### 命令
 
 [https://redis.io/commands/?group=sorted-set](https://redis.io/commands/?group=sorted-set)
 
@@ -508,9 +510,9 @@ zcard key
 zcount key min max
 ~~~
 
-# 三种特殊数据类型
+## 三种特殊数据类型
 
-## Geospatial indices/地理位置
+### Geospatial indices/地理位置
 
 朋友圈、附近的人、距离计算
 
@@ -518,7 +520,7 @@ Redis的Geo v3.2后推出的功能
 
 可以推算地理位置的信息，两地之间的距离，附近的人
 
-### 命令
+#### 命令
 
 ~~~sh
 #GEOADD
@@ -561,7 +563,7 @@ GEOSEARCH
 GEOSEARCHSTORE
 ~~~
 
-### 示例
+#### 示例
 
 ~~~sh
 127.0.0.1:6379> geoadd city 116.41 39.91 beijing
@@ -597,7 +599,7 @@ GEOSEARCHSTORE
 3) "beijing"
 ~~~
 
-### 扩展
+#### 扩展
 
 GEO底层实现原理为Zset，可以使用Zset命令来操作GEO
 
@@ -615,7 +617,7 @@ GEO底层实现原理为Zset，可以使用Zset命令来操作GEO
 3) "beijing"
 ~~~
 
-## HyperLogLog/基数统计算法
+### HyperLogLog/基数统计算法
 
 基数：不重复的元素，可以接受误差，0.81%错误率
 
@@ -629,7 +631,7 @@ HyperLogLog，基数统计的算法，数据结构
 
 传统方式，set保存用户id，然后统计set中的元素作为标准。但保存大量的用户id，会比较麻烦
 
-### 命令
+#### 命令
 
 ~~~sh
 #PFADD
@@ -649,7 +651,7 @@ pfmerge destkey sourcekey [sourcekey ...]
 PFSELFTEST
 ~~~
 
-### 示例
+#### 示例
 
 ~~~sh
 127.0.0.1:6379> pfadd pfset a b c d e f
@@ -666,7 +668,7 @@ OK
 (integer) 12
 ~~~
 
-## Bitmap/位存储
+### Bitmap/位存储
 
 位存储
 
@@ -674,7 +676,7 @@ OK
 
 Bitmap，位图，数据结构，操作二进制位来进行记录，只有0 1 两个状态
 
-### 命令
+#### 命令
 
 ~~~sh
 #SETBIT
@@ -695,7 +697,7 @@ BITOP
 BITPOS
 ~~~
 
-### 示例
+#### 示例
 
 记录一周打卡情况
 
@@ -722,7 +724,7 @@ BITPOS
 (integer) 4
 ~~~
 
-# 事务
+## 事务
 
 Redis事务本质：一组命令的集合
 
@@ -818,11 +820,11 @@ QUEUED
 4) "v3"
 ~~~
 
-# 悲观锁
+## 悲观锁
 
 认为什么时候都会出问题，无论做什么都加锁
 
-# 乐观锁
+## 乐观锁
 
 认为什么时候都不会出现问题，所以不会加锁
 
@@ -834,11 +836,11 @@ watch 监视 unwatch 放弃监视
 
 * 更新时比较version
 
-# Jedis
+## Jedis
 
 Redis官方推荐的Java连接开发工具，使用Java操作Redis中间件
 
-## 导入依赖
+### 导入依赖
 
 ~~~xml
 <dependency>
@@ -848,7 +850,7 @@ Redis官方推荐的Java连接开发工具，使用Java操作Redis中间件
 </dependency>
 ~~~
 
-## 编码测试
+### 编码测试
 
 ~~~java
 Jedis jedis = new Jedis("127.0.0.1", 6379);
@@ -869,15 +871,15 @@ try{
 }
 ~~~
 
-## 常用API
+### 常用API
 
 
 
-# Spring Boot 整合Redis
+## Spring Boot 整合Redis
 
 [https://blog.csdn.net/dkbnull/article/details/137062282](https://blog.csdn.net/dkbnull/article/details/137062282)
 
-# Redis.conf
+## Redis.conf
 
 启动时通过配置文件来启动
 
@@ -1027,11 +1029,11 @@ auto-aof-rewrite-percentage 100
 auto-aof-rewrite-min-size 64mb
 ~~~
 
-# 持久化
+## 持久化
 
 Redis是内存数据库，如果不将内存中的数据保存到磁盘中，那么一旦服务器进程退出，服务器中的数据库状态就会消失。
 
-## RDB(Redis Database)
+### RDB(Redis Database)
 
 在指定的时间间隔内将内存中的数据集快照写入磁盘，也就是Snapshot快照，它恢复时是将快照文件直接读到内存里。
 
@@ -1094,7 +1096,7 @@ dir ./
 * 需要一定的时间间隔进行操作，如果Redis意外宕机，那最后一次修改的数据就丢失了
 * fork进程的时候，会占用一定的内存空间
 
-## AOF(Append Only File)
+### AOF(Append Only File)
 
 将我们所有的命令都记录下来，恢复的时候就把这个文件全部再执行一次
 
@@ -1136,7 +1138,7 @@ aof默认文件无限追加，文件会越来越大。如果aof文件大于64m�
 * 相对于数据文件来说，aof远远大于rdb，修复速度更慢
 *  aof运行效率比rdb慢，所以Redis默认配置的是rdb
 
-## 小结
+### 小结
 
 1、RDB持久化方式能够在指定的时间间隔内对数据进行快照存储
 
@@ -1155,7 +1157,7 @@ aof默认文件无限追加，文件会越来越大。如果aof文件大于64m�
 * 如果Enable AOF，好处是在最恶劣情况下也只会丢失不超过两秒数据，启动脚本较简单，只load自己的AOF文件就可以了，代价一是带来了持续的IO，二是AOF rewrite的最后将 rewrite 过程中产生的新数据写到新文件造成的阻塞几乎是不可避免的，只要硬盘允许，应该尽量减少AOF rewrite的频率，AOF重写的基础大小默认值64M太小了，可以设置到5G以上，默认超过原大小100%大小重写可以改到适当的数值
 * 如果不Enable AOF，仅置 Master-Slave Replication 实现高可用性也可以，能省掉一大笔IO，也减少了rewrite时带来的系统波动。代价是如果Master Slave 同时挂掉，会丢失十几分钟的数据，启动脚本也要比较两个 Master/Slave 中的 RDB文件，载入较新的那个
 
-# 发布订阅
+## 发布订阅
 
 Redis发布订阅（pub/sub）是一种**消息通信模式**，发送者pub发送消息、订阅者sub接收消息
 
@@ -1167,7 +1169,7 @@ Redis客户端可以订阅任意数量的频道
 
 * 消息订阅者
 
-## 命令
+### 命令
 
 用于构建即时通讯应用，比如网络聊天室、实时广播、实时提醒等
 
@@ -1191,7 +1193,7 @@ SUBSCRIBE channel [channel ...]
 UNSUBSCRIBE [channel [channel ...]]
 ~~~
 
-## 测试
+### 测试
 
 **订阅者**
 
@@ -1214,7 +1216,7 @@ Reading messages... (press Ctrl-C to quit)
 (integer) 1
 ~~~
 
-## 使用场景
+### 使用场景
 
 * 实时消息系统
 * 实时聊天，频道当做聊天室，将信息回显给所有人即可
@@ -1222,9 +1224,9 @@ Reading messages... (press Ctrl-C to quit)
 
 再复杂的场景可以使用消息中间件MQ
 
-# 主从复制
+## 主从复制
 
-## 概念
+### 概念
 
 **数据的复制是单向的，只能由主节点到从节点。**Master以写为主，Slave以读为主。
 
@@ -1241,7 +1243,7 @@ Reading messages... (press Ctrl-C to quit)
 
 **一般来说，单台Redis最大使用内存不应该超过20G**
 
-## 环境配置
+### 环境配置
 
 只配置从库，不用配置主库
 
@@ -1272,7 +1274,7 @@ logfile "6379.log"
 dbfilename dump6379.rdb
 ~~~
 
-## 配置从机
+### 配置从机
 
 **默认情况下，每台Redis服务器都是主节点**，一般情况只配置从机就可以
 
@@ -1297,7 +1299,7 @@ masterauth <master-password>
 
 如果是使用命令行配置的从机，从机重启了，就会变成主机。只要再变回从机，立马就会从主机中获取值
 
-## 复制原理
+### 复制原理
 
 Slave 启动成功连接到 master 后会发送一个sync同步命令
 
@@ -1309,7 +1311,7 @@ Master接到命令，启动后台的存盘进程，同时收集所有接收到�
 
 但是只要是重新连接master，一次完全同步（全量复制）将被自动执行
 
-## 树形结构
+### 树形结构
 
 上一个M链接下一个S
 
@@ -1326,7 +1328,7 @@ Master接到命令，启动后台的存盘进程，同时收集所有接收到�
 SLAVEOF no one
 ~~~
 
-# 哨兵模式
+## 哨兵模式
 
 主从切换技术的方法是：当主服务器宕机后，需要手动把一台从服务器切换为主服务器，需要人工干预，费时费力，还会造成一段时间内服务不可用。不推荐，优先考虑哨兵模式。
 
@@ -1345,7 +1347,7 @@ v2.8开始提供了sentinel哨兵架构来解决这个问题
 
 假设主服务器宕机，哨兵1先检测到这个结果，系统并不会马上进行failover处理，仅仅是哨兵1主观的认为主服务器不可用，这个现象是主观下线。当后面的哨兵也检测到主服务器不可用，并且数量达到一定值，那么哨兵之间就会进行一次投票，投票的结果由一个哨兵发起，进行failover（故障转移）操作。切换成功后，就会通过发布订阅模式，让各个哨兵吧自己监控的从服务器实现切换主机，这个过程成为客观下线。
 
-## sentinel.conf
+### sentinel.conf
 
 哨兵配置文件
 
@@ -1365,18 +1367,18 @@ redis-sentinel sentinel.conf
 
 如果主机回归，只能归并到新的主机下，当做从机，这就是哨兵模式的规则
 
-## 优点
+### 优点
 
 * 哨兵集群，基于主从复制模式，所有的主从配置优点，他都有
 * 主从可以切换，故障可以转移，系统的可用性就会更好
 * 哨兵模式就是主从模式的升级，手动到自动
 
-## 缺点
+### 缺点
 
 * Redis不好在线扩容，集群容量一旦到达上限，在线扩容就十分麻烦
 * 实现哨兵模式的配置其实是很麻烦
 
-## 配置
+### 配置
 
 ~~~conf
 # Example sentinel.conf
@@ -1439,11 +1441,11 @@ sentinel client-reconfig-script mymaster /var/redis/reconfig.sh # 一般都是�
 置！
 ~~~
 
-# Redis 集群
+## Redis 集群
 
 [https://blog.csdn.net/dkbnull/article/details/130022026](https://blog.csdn.net/dkbnull/article/details/130022026)
 
-# 缓存穿透
+## 缓存穿透
 
 查不到
 
@@ -1451,7 +1453,7 @@ sentinel client-reconfig-script mymaster /var/redis/reconfig.sh # 一般都是�
 
 当用户很多的时候，缓存都没有命中，于是都去请求持久层数据库，这会给持久层数据库造成很大的压力，这时候就相当于出现了缓存穿透。
 
-### 解决方案
+#### 解决方案
 
 **缓存空对象**
 
@@ -1466,13 +1468,13 @@ sentinel client-reconfig-script mymaster /var/redis/reconfig.sh # 一般都是�
 
 布隆过滤器是一种数据结构，对所有可能查询的参数以hash形式存储，在控制层先进行校验，不符合则丢弃，从而避免了对底层存储系统的查询压力
 
-# 缓存击穿
+## 缓存击穿
 
 量太大，缓存过期
 
 与缓存穿透的区别，缓存击穿，是指一个key非常热点，在不停的扛着大并发，大并发集中对这一个点进行访问，当这个key在失效的瞬间，持续的大并发就击破缓存，直接请求数据库，数据库瞬间压力过大，就像在一个屏障上凿开了一个洞
 
-### 解决方案
+#### 解决方案
 
 **设置热点数据永不过期**
 
@@ -1482,7 +1484,7 @@ sentinel client-reconfig-script mymaster /var/redis/reconfig.sh # 一般都是�
 
 使用分布式锁，保证对于每个key同时只有一个线程去查询后端服务，其他线程没有获得分布式锁的权限，因此指需要等待即可。这种方式将高并发的压力转移到了分布式锁，因此对分布式锁的考验很大
 
-# 缓存雪崩
+## 缓存雪崩
 
 是指在某一时间段，缓存集中过期失效，或者Redis宕机
 
@@ -1492,7 +1494,7 @@ sentinel client-reconfig-script mymaster /var/redis/reconfig.sh # 一般都是�
 
 一般可以停掉一些服务，保证主要的服务可用
 
-### 解决方案
+#### 解决方案
 
 **Redis高可用**
 

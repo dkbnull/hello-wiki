@@ -1,17 +1,19 @@
+# Spring Cloud Zuul整合Swagger2
+
 **Spring Boot整合Swagger2**：[https://blog.csdn.net/dkbnull/article/details/88380987](https://blog.csdn.net/dkbnull/article/details/88380987)
 
-# 0. 开发环境
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2019.1.2
 - JDK：1.8.0_211
 - Spring Boot：2.0.9.RELEASE
 - Spring Cloud：Finchley.RELEASE
 
-# 1. 新建服务提供者
+## 1. 新建服务提供者
 
 这里我们直接改造**spring-boot-provider**和**spring-boot-provider-v2**，两个服务均做如下改造
 
-## 1.1 引入依赖
+### 1.1 引入依赖
 
 ~~~xml
         <dependency>
@@ -26,7 +28,7 @@
         </dependency>
 ~~~
 
-## 1.2 新建Swagger2配置类
+### 1.2 新建Swagger2配置类
 
 ~~~java
 package cn.wbnull.springbootprovider.swagger;
@@ -67,7 +69,7 @@ public class SwaggerConfig {
 }
 ~~~
 
-## 1.3 Restful接口增加注解
+### 1.3 Restful接口增加注解
 
 ~~~java
 package cn.wbnull.springbootprovider.controller;
@@ -111,17 +113,17 @@ public class GatewayController {
 }
 ~~~
 
-## 1.4 测试
+### 1.4 测试
 
 依次启动spring-cloud-eureka、spring-boot-provider、spring-boot-provider-v2，浏览器访问http://127.0.0.1:8081/springbootprovider/swagger-ui.html、http://127.0.0.1:8083/springbootprovider/swagger-ui.html
 
 ![1563890732798](./assets/09-Spring%20Cloud%20Zuul整合Swagger2.assets/1563890732798.png)
 
-# 2. 新建Zuul服务
+## 2. 新建Zuul服务
 
 这里我们直接改造**spring-cloud-zuul**
 
-## 2.1 引入依赖
+### 2.1 引入依赖
 
 ~~~xml
         <dependency>
@@ -136,7 +138,7 @@ public class GatewayController {
         </dependency>
 ~~~
 
-## 2.2 新建Swagger2配置类
+### 2.2 新建Swagger2配置类
 
 ~~~java
 package cn.wbnull.springcloudzuul.swagger;
@@ -171,7 +173,7 @@ public class SwaggerConfig {
 }
 ~~~
 
-## 2.3 新建Swagger2资源文档配置类
+### 2.3 新建Swagger2资源文档配置类
 
 ~~~java
 package cn.wbnull.springcloudzuul.swagger;
@@ -205,7 +207,7 @@ public class DocumentationConfig implements SwaggerResourcesProvider {
 }
 ~~~
 
-## 2.4 修改GlobalFilter服务过滤类
+### 2.4 修改GlobalFilter服务过滤类
 
 之前创建的服务过滤类会校验token，我们把swagger类请求过滤掉
 
@@ -241,7 +243,7 @@ public class GlobalFilter extends ZuulFilter {
 }
 ~~~
 
-## 2.5 测试
+### 2.5 测试
 
 依次启动spring-cloud-eureka、spring-boot-provider、spring-boot-provider-v2、spring-cloud-zuul，浏览器访问http://127.0.0.1:8091/springcloudzuul/swagger-ui.html
 

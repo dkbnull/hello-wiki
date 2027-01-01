@@ -1,3 +1,5 @@
+# Vue 虚拟 DOM Diff 算法与 key 机制原理
+
 ## 一、为什么需要虚拟 DOM 与 Diff
 
 直接操作真实 DOM 成本高（重排/重绘、性能差）。Vue 用 **虚拟 DOM（VNode）** 对真实 DOM 做轻量 JS 描述，例如：

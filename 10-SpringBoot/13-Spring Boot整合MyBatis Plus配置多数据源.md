@@ -1,3 +1,5 @@
+# Spring Boot整合MyBatis Plus配置多数据源
+
 在 [Spring Boot整合MyBatis配置多数据源](https://blog.csdn.net/dkbnull/article/details/136433910) 文章中，展示了Spring Boot整合Mybatis配置多数据源的方法。那么，如果使用MyBatis Plus，如何配置多数据源呢？
 
 官方文档：[https://baomidou.com/pages/a61e1b/](https://baomidou.com/pages/a61e1b/)
@@ -6,13 +8,13 @@ MyBatis Plus连接数据库参考：[Spring Boot整合MyBatis Plus连接数据�
 
 
 
-# 0 开发环境
+## 0 开发环境
 
 * JDK：1.8
 * Spring Boot：2.1.1.RELEASE
 * MySQL：5.7.13
 
-# 1 引入依赖
+## 1 引入依赖
 
 ~~~xml
 <dependency>
@@ -40,7 +42,7 @@ MyBatis Plus连接数据库参考：[Spring Boot整合MyBatis Plus连接数据�
 </dependency>
 ~~~
 
-# 2 配置数据源
+## 2 配置数据源
 
 ~~~yml
 server:
@@ -67,7 +69,7 @@ mybatis-plus:
   type-aliases-package: cn.wbnull.springbootdemo.entity
 ~~~
 
-# 3 使用@DS切换数据源
+## 3 使用@DS切换数据源
 
 **@DS** 可以注解在方法上或类上，**同时存在就近原则 方法上注解 优先于 类上注解**。
 
@@ -92,11 +94,11 @@ public class UserInfoService {
 }
 ~~~
 
-# 4 测试
+## 4 测试
 
 直接使用 [Spring Boot整合MyBatis配置多数据源](https://blog.csdn.net/dkbnull/article/details/136433910) 中创建的数据库表
 
-## 4.1 新建实体类
+### 4.1 新建实体类
 
 ~~~java
 @Data
@@ -139,7 +141,7 @@ mybatis-plus:
     map-underscore-to-camel-case: false
 ~~~
 
-## 4.2 新建Mapper
+### 4.2 新建Mapper
 
 ~~~java
 @Repository
@@ -155,7 +157,7 @@ public interface UserInfoMapper extends BaseMapper<UserInfo> {
 }
 ~~~
 
-## 4.3 新建映射文件
+### 4.3 新建映射文件
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -196,7 +198,7 @@ public interface UserInfoMapper extends BaseMapper<UserInfo> {
 </mapper>
 ~~~
 
-## 4.4 新建Service
+### 4.4 新建Service
 
 ~~~java
 @Service
@@ -232,7 +234,7 @@ public class UserInfoService {
 }
 ~~~
 
-## 4.5 新建Controller
+### 4.5 新建Controller
 
 ~~~java
 @RestController
@@ -264,15 +266,15 @@ public class UserInfoController {
 }
 ~~~
 
-## 4.6 测试
+### 4.6 测试
 
 使用Postman测试，输出结果如下
 
-### 4.6.1 master select
+#### 4.6.1 master select
 
 ![image-20240304151714947](./assets/13-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E9%85%8D%E7%BD%AE%E5%A4%9A%E6%95%B0%E6%8D%AE%E6%BA%90.assets/image-20240304151714947.png)
 
-### 4.6.2 slave select
+#### 4.6.2 slave select
 
 ![image-20240304155206664](./assets/13-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E9%85%8D%E7%BD%AE%E5%A4%9A%E6%95%B0%E6%8D%AE%E6%BA%90.assets/image-20240304155206664.png)
 

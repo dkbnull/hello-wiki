@@ -1,3 +1,5 @@
+# Spring Boot服务启动组件加载顺序详解
+
 > Spring Boot 启动看似只有一行 `SpringApplication.run()`，背后却串联了配置加载、容器刷新、自动配置、Bean 实例化、Web 容器启动、Runner 执行等环节。`@PostConstruct`、`InitializingBean`、`ApplicationRunner`、`Filter` 这些扩展点谁先谁后，直接决定初始化代码能否正确工作。本文基于 Spring Boot 3.x 源码执行顺序，梳理服务启动时各组件的加载时序。
 
 ---

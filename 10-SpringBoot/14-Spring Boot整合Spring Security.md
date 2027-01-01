@@ -1,3 +1,5 @@
+# Spring Boot整合Spring Security
+
 Spring Security是针对Spring项目的安全框架，也是Spring Boot底层安全模块的默认技术选型，仅需引入**spring-boot-starter-security**模块，进行少量配置，即可实现强大的Web安全控制。
 
 Spring Security的两个主要目标是**认证**和**授权**（访问控制）
@@ -6,14 +8,14 @@ Spring Security的两个主要目标是**认证**和**授权**（访问控制）
 
 
 
-# 0 开发环境
+## 0 开发环境
 
 * JDK：1.8
 * Spring Boot：2.7.18
 
 > Spring Boot 版本升级为2.7.18，专栏中其他Spring Boot相关环境同步升级
 
-# 1 引入依赖
+## 1 引入依赖
 
 ~~~xml
 <dependency>
@@ -22,9 +24,9 @@ Spring Security的两个主要目标是**认证**和**授权**（访问控制）
 </dependency>
 ~~~
 
-# 2 测试
+## 2 测试
 
-## 2.1 新建Controller
+### 2.1 新建Controller
 
 ~~~java
 @RestController
@@ -38,7 +40,7 @@ public class UserController {
 }
 ~~~
 
-## 2.2 测试
+### 2.2 测试
 
 启动服务，浏览器访问 127.0.0.1:8090/user/query，页面自动跳转到授权登录页
 
@@ -52,7 +54,7 @@ public class UserController {
 
 ![image-20240312110342303](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312110342303.png)
 
-# 3 自定义密码
+## 3 自定义密码
 
 该部分会使用到Spring Security的几个关键类，如下：
 
@@ -60,7 +62,7 @@ public class UserController {
 - AuthenticationManagerBuilder 自定义认证策略
 - @EnableWebSecurity 开启WebSecurity模式
 
-## 3.1 通过application.yml 配置
+### 3.1 通过application.yml 配置
 
 ~~~yml
 spring:
@@ -70,7 +72,7 @@ spring:
       password: 123456
 ~~~
 
-## 3.2 自定义配置类配置
+### 3.2 自定义配置类配置
 
 ~~~java
 @EnableWebSecurity
@@ -89,9 +91,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ~~~
 
-## 3.3 自定义实现类配置
+### 3.3 自定义实现类配置
 
-### 3.3.1 编写UserDetailsService实现类
+#### 3.3.1 编写UserDetailsService实现类
 
 这里我们就直接固定写死用户名和密码，实际生产中可以从数据库中获取
 
@@ -109,7 +111,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 }
 ~~~
 
-### 3.3.2 编写配置类
+#### 3.3.2 编写配置类
 
 ~~~java
 @EnableWebSecurity
@@ -128,11 +130,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 分别测试，都通过
 
-# 4 用户认证和授权/基于角色和权限的访问控制
+## 4 用户认证和授权/基于角色和权限的访问控制
 
 实际生产中，需要根据用户角色的权限来控制可访问的页面、可执行的操作等
 
-## 4.1 新建4个页面
+### 4.1 新建4个页面
 
 **level-1.html**
 
@@ -196,7 +198,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 </html>
 ~~~
 
-## 4.2 修改配置类
+### 4.2 修改配置类
 
 ~~~java
 @EnableWebSecurity
@@ -247,7 +249,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 ![image-20240312151117921](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312151117921.png)
 
-## 4.3 测试
+### 4.3 测试
 
 浏览器访问
 
@@ -263,7 +265,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 ![image-20240312142620507](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312142620507.png)
 
-## 4.4 使用UserDetailsService类实现
+### 4.4 使用UserDetailsService类实现
 
 **UserDetailsServiceImpl**
 
@@ -328,11 +330,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 浏览器访问，测试，通过
 
-# 5 常用注解
+## 5 常用注解
 
 **可控制用户认证访问接口**
 
-## 5.1 @Secured()
+### 5.1 @Secured()
 
 **校验用户具有某个角色，才可访问接口**
 
@@ -363,7 +365,7 @@ public class UserController {
 }
 ~~~
 
-## 5.2 @PreAuthorize()
+### 5.2 @PreAuthorize()
 
 **在进入方法前校验用户具有某个权限或角色**
 
@@ -388,7 +390,7 @@ public class UserController {
 }
 ~~~
 
-## 5.3 @PostAuthorize()
+### 5.3 @PostAuthorize()
 
 **在进入方法后校验用户具有某个权限或角色**
 
@@ -413,7 +415,7 @@ public class UserController {
 }
 ~~~
 
-## 5.4 @PostFilter()
+### 5.4 @PostFilter()
 
 **校验权限后对数据进行过滤，只返回满足条件的数据**
 
@@ -455,7 +457,7 @@ public class UserController {
 
 ![image-20240312164345068](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312164345068.png)
 
-## 5.5 @PreFilter()
+### 5.5 @PreFilter()
 
 **校验权限后对数据进行过滤，只有满足条件的数据才能传入接口方法中**
 
@@ -477,7 +479,7 @@ public class UserController {
 
 ![image-20240312165502546](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312165502546.png)
 
-# 6 记住我
+## 6 记住我
 
 配置类中开启记住我
 
@@ -512,9 +514,9 @@ public class UserController {
 
 ![image-20240312173347736](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312173347736.png)
 
-# 7 注销
+## 7 注销
 
-## 7.1 配置类中开启注销
+### 7.1 配置类中开启注销
 
 ~~~java
     @Override
@@ -542,7 +544,7 @@ public class UserController {
     }
 ~~~
 
-## 7.2 level-* 页面增加注销按钮
+### 7.2 level-* 页面增加注销按钮
 
 ~~~html
 <!DOCTYPE html>
@@ -563,9 +565,9 @@ public class UserController {
 
 启动服务，登录成功后点击注销按钮，注销成功，返回首页，访问页面需再次登录
 
-# 8 自定义登录页
+## 8 自定义登录页
 
-## 8.1 新建登录页login.html
+### 8.1 新建登录页login.html
 
 ~~~html
 <!DOCTYPE html>
@@ -640,7 +642,7 @@ public class UserController {
 </html>
 ~~~
 
-## 8.2 配置类中开启自定义登录页
+### 8.2 配置类中开启自定义登录页
 
 ~~~java
     @Override
@@ -689,9 +691,9 @@ public class UserController {
 
 ![image-20240312175103857](./assets/14-Spring%20Boot%E6%95%B4%E5%90%88Spring%20Security.assets/image-20240312175103857.png)
 
-# 9 自定义403页面
+## 9 自定义403页面
 
-## 9.1 新建403.html
+### 9.1 新建403.html
 
 ~~~html
 <!DOCTYPE html>
@@ -706,7 +708,7 @@ public class UserController {
 </html>
 ~~~
 
-## 9.2 配置类中开启自定义403页面
+### 9.2 配置类中开启自定义403页面
 
 ~~~java
     @Override

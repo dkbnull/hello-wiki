@@ -1,8 +1,10 @@
+# Spring Cloud 熔断器断路器 Hystrix
+
 在微服务架构中，业务会被拆分成一个个服务，服务间可以彼此调用。为了保证服务的高可用性，单个服务通常会被集群部署，但是由于网络等原因，服务并不能保证100%可用。如果某个服务出现了问题，那么调用这个服务就会出现线程阻塞，如果此时又有大量的请求涌入，Servlet容器的线程资源就会被迅速消耗殆尽，最终导致服务瘫痪。服务与服务之间的依赖，导致了故障会传播，以致于会对整个微服务系统造成影响，导致整个服务瘫痪，这种现象叫做雪崩现象。
 
 如何保证在一个服务出现问题的情况下，不会导致整个服务瘫痪，这就是Hystrix需要做的事情。
 
-# 0. 开发环境
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -13,7 +15,7 @@
 - Spring Cloud：Finchley.RELEASE
 
 
-# 1. Hystrix简介
+## 1. Hystrix简介
 
 Hystrix是一个实现了断路器模式的库，提供了熔断、隔离、Fallback、cache、监控等功能，能够在一个或多个依赖出现问题时保证系统依然可用。
 
@@ -27,13 +29,13 @@ Hystrix提供的断路器具有自我反馈和自我恢复的功能，Hystrix会
 * closed状态表示关闭熔断，此时服务消费者直接调用服务提供者。
 * half-open状态，这是一个中间状态，当断路器处于该状态时，服务消费者直接调用服务提供者。 
 
-# 2. 新建服务消费者
+## 2. 新建服务消费者
 
-## 2.1 新建服务消费者
+### 2.1 新建服务消费者
 
 ![1556263855029](./assets/05-Spring%20Cloud%20熔断器断路器%20Hystrix.assets/1556263855029.png)
 
-## 2.2 引入依赖
+### 2.2 引入依赖
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -68,7 +70,7 @@ Hystrix提供的断路器具有自我反馈和自我恢复的功能，Hystrix会
 </project>
 ~~~
 
-## 2.3 新建application.yml
+### 2.3 新建application.yml
 
 ~~~yml
 server:
@@ -88,7 +90,7 @@ eureka:
       defaultZone: http://localhost:8090/springcloudeureka/eureka/
 ~~~
 
-## 2.4 新建启动类
+### 2.4 新建启动类
 
 新建Spring Boot启动类SpringBootConsumerHystrixApplication，增加如下注解，其中**@EnableHystrix**注解表示开启Hystrix
 
@@ -120,7 +122,7 @@ public class SpringBootConsumerHystrixApplication {
 }
 ~~~
 
-## 2.5新建控制器类
+### 2.5新建控制器类
 
 这里我们在接口方法users()上增加了@HystrixCommand(fallbackMethod = "usersFallback")，**@HystrixCommand**注解表示对该方法开启断路器功能，指定了熔断方法是usersFallback。
 
@@ -161,7 +163,7 @@ public class GatewayController {
 }
 ~~~
 
-## 2.6 测试
+### 2.6 测试
 
 依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-hystrix。然后打开Postman，配置如下，不断点击Send按钮，可以看到返回信息正常，且两组返回信息交替出现。
 
@@ -173,9 +175,9 @@ public class GatewayController {
 
 这里如果我们没有使用Hystrix的话，正常应该是会等待超时，然后返回超时信息。现在启用Hystrix，当spring-boot-provider和spring-boot-provider-v2服务不可用时，spring-boot-consumer-hystrix调用spring-boot-provider的接口不通，会执行快速失败，直接返回usersFallback()方法的处理结果，而不是等待超时，防止了线程阻塞。
 
-## 2.7 修改Hystrix默认超时时间
+### 2.7 修改Hystrix默认超时时间
 
-### 2.7.1 修改控制器类
+#### 2.7.1 修改控制器类
 
 修改GatewayController类中users()方法，增加上休眠2秒。
 
@@ -199,7 +201,7 @@ public class GatewayController {
 
 我们可以通过配置文件修改Hystrix超时时间
 
-### 2.7.2 修改Hystrix超时时间
+#### 2.7.2 修改Hystrix超时时间
 
 application.yml文件增加如下配置
 
@@ -217,7 +219,7 @@ hystrix:
 
 ![1556283960427](./assets/05-Spring%20Cloud%20熔断器断路器%20Hystrix.assets/1556283960427.png)
 
-# 3. Feign中使用断路器
+## 3. Feign中使用断路器
 
 Feign中已经默认集成了Hystrix，但是Spring Cloud在D版本之后没有默认打开。需要在配置文件中配置打开它。
 
@@ -225,11 +227,11 @@ Feign中已经默认集成了Hystrix，但是Spring Cloud在D版本之后没有�
 feign.hystrix.enabled=true
 ~~~
 
-## 3.1 新建Feign服务消费者
+### 3.1 新建Feign服务消费者
 
 ![1556285821616](./assets/05-Spring%20Cloud%20熔断器断路器%20Hystrix.assets/1556285821616.png)
 
-## 3.2 引入依赖
+### 3.2 引入依赖
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -264,7 +266,7 @@ feign.hystrix.enabled=true
 </project>
 ~~~
 
-## 3.3 新建application.yml
+### 3.3 新建application.yml
 
 ~~~yml
 server:
@@ -288,7 +290,7 @@ feign:
     enabled: true
 ~~~
 
-## 3.4 新建启动类
+### 3.4 新建启动类
 
 ~~~java
 package cn.wbnull.springbootconsumer;
@@ -309,7 +311,7 @@ public class SpringBootConsumerFeignHystrixApplication {
 }
 ~~~
 
-## 3.5 新建FeignClient类
+### 3.5 新建FeignClient类
 
 这里熔断之后的降级处理策略不是指定单个熔断方法，而是指定一个类。@FeignClient(value = "spring-boot-provider", fallback = GatewayFallback.class)
 
@@ -332,7 +334,7 @@ public interface GatewayFeignClient {
 }
 ~~~
 
-## 3.6 新建Fallback类
+### 3.6 新建Fallback类
 
 新建熔断处理类GatewayFallback，GatewayFallback类需要实现上面的GatewayFeignClient接口，并注入到IoC容器中。
 
@@ -356,7 +358,7 @@ public class GatewayFallback implements GatewayFeignClient {
 }
 ~~~
 
-## 3.7 新建控制器类
+### 3.7 新建控制器类
 
 ~~~java
 package cn.wbnull.springbootconsumer.controller;
@@ -384,7 +386,7 @@ public class GatewayController {
 }
 ~~~
 
-## 3.8 测试
+### 3.8 测试
 
 依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-feign-hystrix。然后使用Postman测试，可以看到返回信息正常，且两组返回信息交替出现。
 
@@ -392,9 +394,9 @@ public class GatewayController {
 
 ![1556287343104](./assets/05-Spring%20Cloud%20熔断器断路器%20Hystrix.assets/1556287343104.png)
 
-## 3.9 修改Hystrix默认超时时间
+### 3.9 修改Hystrix默认超时时间
 
-### 3.9.1 修改控制器类
+#### 3.9.1 修改控制器类
 
 修改GatewayController类中users()方法，增加上休眠2秒。
 
@@ -409,7 +411,7 @@ public class GatewayController {
 
 然后我们再依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-feign-hystrix。然后使用Postman测试，返回熔断方法中参数。
 
-### 3.9.2 修改Hystrix超时时间
+#### 3.9.2 修改Hystrix超时时间
 
 Feign默认集成了Ribbon，Ribbon也有一个超时时间，超时时间为1秒，所以这里不仅要设置Hystrix的超时时间，还要设置Ribbon的超时时间。
 
@@ -429,13 +431,13 @@ hystrix:
 
 然后我们重启spring-boot-consumer-feign-hystrix，再次使用Postman测试，返回信息正常。
 
-# 4. 获取服务异常信息
+## 4. 获取服务异常信息
 
 到现在，我们已经使用Hystrix解决了服务提供者故障的问题，但是我们还是无法确定故障原因，所以我们需要捕捉提供者抛出的异常。恰巧，Hystrix支持该操作。
 
-## 4.1 新建FallbackFactory
+### 4.1 新建FallbackFactory
 
-新建GatewayFallbackFactory类，实现FallbackFactory\<T>接口，并注入到IoC容器中。
+新建GatewayFallbackFactory类，实现FallbackFactory&lt;T&gt;接口，并注入到IoC容器中。
 
 ~~~java
 package cn.wbnull.springbootconsumer.fallback;
@@ -459,7 +461,7 @@ public class GatewayFallbackFactory implements FallbackFactory<GatewayFeignClien
 }
 ~~~
 
-## 4.2 修改GatewayFeignClient
+### 4.2 修改GatewayFeignClient
 
 修改GatewayFeignClient类注解 **@FeignClient**
 
@@ -467,7 +469,7 @@ public class GatewayFallbackFactory implements FallbackFactory<GatewayFeignClien
 @FeignClient(value = "spring-boot-provider", fallbackFactory = GatewayFallbackFactory.class)
 ~~~
 
-## 4.3 测试
+### 4.3 测试
 
 依次启动spring-cloud-eureka，spring-boot-consumer-feign-hystrix。然后使用Postman测试，可以看到返回信息如下。
 

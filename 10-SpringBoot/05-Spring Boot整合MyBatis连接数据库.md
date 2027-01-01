@@ -1,4 +1,6 @@
-# 0. 开发环境
+# Spring Boot整合MyBatis连接数据库
+
+## 0. 开发环境
 
 * IDE：IntelliJ IDEA 2017.1 x64
 * jdk：1.8.0_91
@@ -9,7 +11,7 @@
 <br>
 
 
-# 1. 引入依赖
+## 1. 引入依赖
 
 ~~~xml
 <dependency>
@@ -34,7 +36,7 @@ java.sql.SQLException: Unable to load authentication plugin 'caching_sha2_passwo
 
 <br>
 
-# 2. 引入数据源
+## 2. 引入数据源
 
 > 这里根据个人习惯使用 properties 或 yml 文件配置，本项目使用的是更为简洁的 yml 配置文件。
 >
@@ -59,9 +61,9 @@ spring:
 
 <br>
 
-# 3. 测试
+## 3. 测试
 
-## 3.1 新建数据库表
+### 3.1 新建数据库表
 
 ~~~sql
 CREATE SCHEMA `test` ;
@@ -77,7 +79,7 @@ INSERT INTO `test`.`test` (`name`) VALUES ('王五');
 INSERT INTO `test`.`test` (`name`) VALUES ('周六');
 ~~~
 
-## 3.2 创建实体
+### 3.2 创建实体
 
 ~~~java
 package cn.wbnull.springbootdemo.model;
@@ -105,7 +107,7 @@ public class TestModel {
 }
 ~~~
 
-## 3.3 DAO层
+### 3.3 DAO层
 
 ~~~java
 package cn.wbnull.springbootdemo.dao;
@@ -129,7 +131,7 @@ public interface TestMapper {
 }
 ~~~
 
-## 3.4 Service层
+### 3.4 Service层
 
 ~~~java
 package cn.wbnull.springbootdemo.service;
@@ -199,15 +201,15 @@ public class MySQLTestController {
 }
 ~~~
 
-## 3.6 测试
+### 3.6 测试
 
 使用Postman进行测试，输出结果如下
 
-### 3.6.1 select
+#### 3.6.1 select
 
 ![1550122180898](./assets/05-Spring%20Boot整合MyBatis连接数据库.assets/1550122180898.png)
 
-### 3.6.2 insert
+#### 3.6.2 insert
 
 ![1550122264965](./assets/05-Spring%20Boot整合MyBatis连接数据库.assets/1550122264965.png)
 
@@ -219,11 +221,11 @@ Postman接收到输出为1，表示成功，我们去查下数据库
 
 <br>
 
-# 4. MyBatis映射文件
+## 4. MyBatis映射文件
 
 以上，我们访问数据库时，SQL语句还是写死在代码里面，处理起来并没有很方便。通常，我们把SQL语句与代码分离，使用MyBatis映射文件方式来访问数据库。
 
-## 4.1 MyBatis配置
+### 4.1 MyBatis配置
 
 我们在resources文件夹下新建mapper文件夹，用于存放MyBatis映射文件
 
@@ -252,7 +254,7 @@ mybatis:
   type-aliases-package: cn.wbnull.springbootdemo.model  #对应实体类路径
 ~~~
 
-## 4.2 DAO层
+### 4.2 DAO层
 
 我们创建一个新的DAO类
 
@@ -271,7 +273,7 @@ public interface TestMapperV2 {
 }
 ~~~
 
-## 4.3 创建MyBatis映射文件
+### 4.3 创建MyBatis映射文件
 
 resources/mapper下新建映射文件 **TestMapper.xml**
 
@@ -302,25 +304,25 @@ resources/mapper下新建映射文件 **TestMapper.xml**
 
 这里着重注意这几点
 
-> 1、\<mapper namespace="cn.wbnull.springbootdemo.dao.TestMapperV2"> namespace 一定要对应自己dao包所在的包路径，对应我们需要匹配的dao层类
+> 1、&lt;mapper namespace="cn.wbnull.springbootdemo.dao.TestMapperV2"&gt; namespace 一定要对应自己dao包所在的包路径，对应我们需要匹配的dao层类
 >
-> 2、\<resultMap id="BaseResultMap" type="cn.wbnull.springbootdemo.model.TestModel"> type 一定要对应我们需要匹配的实体类
+> 2、&lt;resultMap id="BaseResultMap" type="cn.wbnull.springbootdemo.model.TestModel"&gt; type 一定要对应我们需要匹配的实体类
 >
-> 3、   \<id column="id" property="id" jdbcType="INTEGER"/>    
+> 3、   &lt;id column="id" property="id" jdbcType="INTEGER"/&gt;    
 >
-> ​	 \<result column="name" property="name" jdbcType="VARCHAR"/>
+> ​	 &lt;result column="name" property="name" jdbcType="VARCHAR"/&gt;
 >
 > 对应数据库表的字段
 >
-> 4、\<select id="select" resultMap="BaseResultMap">
+> 4、&lt;select id="select" resultMap="BaseResultMap"&gt;
 >
-> ​            select    \<include refid="Base_Column_List"/>    from test
+> ​            select    &lt;include refid="Base_Column_List"/&gt;    from test
 >
-> ​    \</select>
+> ​    &lt;/select&gt;
 >
-> \<select> 表示这是一条查询语句， id="select"一定要与dao层需要匹配的方法名一致，resultMap 表示对应的返回值类型
+> &lt;select&gt; 表示这是一条查询语句， id="select"一定要与dao层需要匹配的方法名一致，resultMap 表示对应的返回值类型
 >
-> 5、\<insert id="insert" parameterType="cn.wbnull.springbootdemo.model.TestModel"> parameterType表示对应的输入参数类型
+> 5、&lt;insert id="insert" parameterType="cn.wbnull.springbootdemo.model.TestModel"&gt; parameterType表示对应的输入参数类型
 
 ## 4.4 Service层 
 
@@ -416,13 +418,13 @@ public class SpringBootDemoApplication {
 }
 ~~~
 
-## 4.7 测试
+### 4.7 测试
 
-### 4.7.1 select
+#### 4.7.1 select
 
 ![1550126314723](./assets/05-Spring%20Boot整合MyBatis连接数据库.assets/1550126314723.png)
 
-### 4.7.2 insert
+#### 4.7.2 insert
 
 ![1550126354350](./assets/05-Spring%20Boot整合MyBatis连接数据库.assets/1550126354350.png)
 
@@ -442,9 +444,9 @@ Postman接收到输出为1，表示成功，我们去查下数据库
 
 <br>
 
-# 5. Generator
+## 5. Generator
 
-## 5.1 新建数据库表
+### 5.1 新建数据库表
 
 我们先新建一个数据库表，便于一会自动生成代码使用
 
@@ -456,7 +458,7 @@ CREATE TABLE `test`.`testv2` (
   PRIMARY KEY (`id`));
 ~~~
 
-## 5.2 Generator配置文件
+### 5.2 Generator配置文件
 
 在resources文件夹下新建generator文件夹，generator下新建generatorConfig.xml
 
@@ -516,7 +518,7 @@ CREATE TABLE `test`.`testv2` (
 </generatorConfiguration>
 ~~~
 
-## 5.3 引入依赖
+### 5.3 引入依赖
 
 ~~~xml
 <plugin>
@@ -642,9 +644,9 @@ public interface TestV2Mapper {
 </mapper>
 ~~~
 
-## 5.5 测试
+### 5.5 测试
 
-### 5.5.1 Service层
+#### 5.5.1 Service层
 
 ~~~java
 package cn.wbnull.springbootdemo.service;
@@ -671,7 +673,7 @@ public class MySQLTestV2Service {
 }
 ~~~
 
-### 5.5.1 Controller层
+#### 5.5.1 Controller层
 
 ~~~java
 package cn.wbnull.springbootdemo.controller;
@@ -702,7 +704,7 @@ public class MySQLTestV2Controller {
 }
 ~~~
 
-### 5.5.2 insert
+#### 5.5.2 insert
 
 ![1550129956644](./assets/05-Spring%20Boot整合MyBatis连接数据库.assets/1550129956644.png)
 

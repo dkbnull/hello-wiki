@@ -1,3 +1,5 @@
+# TimescaleDB分片压缩与数据过期删除
+
 > TimescaleDB 是构建于 PostgreSQL 之上的时序数据库扩展，三大核心特性正好对应时序数据的完整生命周期：自动分片（Chunk）解决海量写入与查询裁剪，列式压缩（Compression）可将存储成本降低 90% 以上，保留策略（Retention）让过期数据自动清理、无需人工运维。本文基于 TimescaleDB 2.x，系统讲解三者的原理、配置与示例 SQL。
 
 ---

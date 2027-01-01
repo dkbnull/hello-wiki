@@ -1,15 +1,17 @@
-# 0. 开发环境
+# Spring Cloud 全链路跟踪 Zipkin
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2019.1.2
 - JDK：1.8.0_211
 - Spring Boot：2.0.9.RELEASE
 - Spring Cloud：Finchley.RELEASE
 
-# 1. Zipkin简介
+## 1. Zipkin简介
 
 Zipkin是一个开放源代码的分布式的跟踪系统，每个服务向Zipkin报告计时数据，Zipkin会根据调用关系通过Zipkin UI生成依赖关系图。
 
-# 2. 创建Zipkin服务
+## 2. 创建Zipkin服务
 
 Spring Boot2.0以后，官方不推荐我们自定义Zipkin服务端，而是使用官方提供的jar包。下载地址：
 
@@ -17,11 +19,11 @@ Spring Boot2.0以后，官方不推荐我们自定义Zipkin服务端，而是使
 
 这里我们不使用官方提供的jar包，方便我们以后扩展。
 
-## 2.1 新建Zipkin服务
+### 2.1 新建Zipkin服务
 
 新建Zipkin服务**spring-cloud-zipkin**
 
-## 2.2 引入依赖
+### 2.2 引入依赖
 
 ~~~xml
         <dependency>
@@ -40,7 +42,7 @@ Spring Boot2.0以后，官方不推荐我们自定义Zipkin服务端，而是使
         </dependency>
 ~~~
 
-## 2.3 新建启动类
+### 2.3 新建启动类
 
 **@EnableZipkinServer**注解表示注册为Zipkin服务
 
@@ -63,7 +65,7 @@ public class SpringCloudZipkinApplication {
 }
 ~~~
 
-## 2.4 新建application.yml
+### 2.4 新建application.yml
 
 ~~~yml
 server:
@@ -92,11 +94,11 @@ eureka:
     prefer-ip-address: true
 ~~~
 
-# 3. 创建Zipkin客户端
+## 3. 创建Zipkin客户端
 
 这里我们直接改造之前的服务**spring-boot-provider**、**spring-boot-provider-v2**、**spring-boot-consumer-feign-hystrix**、**spring-cloud-zuul**，使其成为Zipkin客户端。所有服务均做如下操作。
 
-## 3.1 引入依赖
+### 3.1 引入依赖
 
 ~~~xml
         <dependency>
@@ -109,7 +111,7 @@ eureka:
         </dependency>
 ~~~
 
-## 3.2 修改application.yml
+### 3.2 修改application.yml
 
 指定Zipkin服务的地址，日志发送方式为web。
 
@@ -121,7 +123,7 @@ spring:
       type: web
 ~~~
 
-# 4.测试
+## 4.测试
 
 依次启动**spring-cloud-eureka**、**spring-boot-provider**、**spring-boot-provider-v2**、**spring-boot-consumer-feign-hystrix**、**spring-cloud-zuul**、**spring-cloud-zipkin**
 

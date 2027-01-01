@@ -1,4 +1,6 @@
-# 1 安装Docker Desktop
+# IDEA直接打包Docker镜像
+
+## 1 安装Docker Desktop
 
 下载地址：[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 
@@ -6,23 +8,23 @@
 
 ![img](./assets/06-IDEA直接打包Docker镜像.assets/1710383401040.png)
 
-# 2 启动Docker Desktop
+## 2 启动Docker Desktop
 
 **启动成功后，Docker服务才能正常使用**
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710665770883.png)
 
-# 3 IDEA安装Docker插件
+## 3 IDEA安装Docker插件
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710665811541.png)
 
-# 4 新建Dockerfile文件
+## 4 新建Dockerfile文件
 
 **pom.xml同级目录下新建Dockerfile文件**
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710665848295.png)
 
-# 5 配置Docker服务
+## 5 配置Docker服务
 
 **Dockfile**文件上点击**绿色双箭头**，配置Docker服务
 
@@ -36,7 +38,7 @@
 
 点击【OK】返回上一页，上一页中点击【Run】即可打包镜像并新建容器
 
-# 6 打包镜像、新建容器
+## 6 打包镜像、新建容器
 
 后续可直接点击Dockfile文件上绿色双箭头，打包镜像、新建容器
 
@@ -52,7 +54,7 @@
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710666136715.png)
 
-# 7 查看镜像和容器
+## 7 查看镜像和容器
 
 在Docker Desktop可以查看打包或下载的镜像和容器
 
@@ -64,7 +66,7 @@
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710666213153.png)
 
-# 8 启动镜像，生成容器
+## 8 启动镜像，生成容器
 
 可以直接在Docker Desktop上启动镜像，生成容器，支持配置**容器名、映射端口、数据卷、环境变量**
 
@@ -74,17 +76,17 @@
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710666293170.png)
 
-# 9 Docker命令查看
+## 9 Docker命令查看
 
 我们也可以直接在cmd中执行Docker相关命令查看
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710666334183.png)
 
-# 10 打包镜像并上传仓库
+## 10 打包镜像并上传仓库
 
 **如果我们想将本地服务打包镜像，并推到仓库，可以直接使用脚本**
 
-## 10.1 修改daemon.json
+### 10.1 修改daemon.json
 
 修改 **C:\Users\用户名\\.docker** 目录下 **daemon.json**，配置上仓库地址
 
@@ -108,7 +110,7 @@
 
 ![clipboard](./assets/06-IDEA直接打包Docker镜像.assets/1710666421668.png)
 
-## 10.2 执行脚本
+### 10.2 执行脚本
 
 ~~~bat
 docker build -t devops.test.cn:5000/spring-boot-helloworld .

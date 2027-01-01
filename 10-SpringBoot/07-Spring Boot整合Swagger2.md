@@ -1,4 +1,6 @@
-# 0. 开发环境
+# Spring Boot整合Swagger2
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -8,7 +10,7 @@
 
   <br>
 
-# 1. 引入依赖
+## 1. 引入依赖
 
 ~~~xml
 <dependency>
@@ -25,7 +27,7 @@
 
 <br>
 
-# 2. 新建Swagger2配置类
+## 2. 新建Swagger2配置类
 
 ~~~java
 package cn.wbnull.springbootdemo.boot;
@@ -73,7 +75,7 @@ public class GlobalSwagger2 {
 
 <br>
 
-# 3. Restful接口增加注解
+## 3. Restful接口增加注解
 
 ~~~java
 package cn.wbnull.springbootdemo.controller;
@@ -112,7 +114,7 @@ public class LoginController extends BaseController {
 
 <br>
 
-# 4. 测试
+## 4. 测试
 
 启动程序
 
@@ -134,7 +136,7 @@ public class LoginController extends BaseController {
 
 <br>
 
-# 5. Swagger2常用注解
+## 5. Swagger2常用注解
 
 ~~~
 @Api()：注解类，描述Controller的作用

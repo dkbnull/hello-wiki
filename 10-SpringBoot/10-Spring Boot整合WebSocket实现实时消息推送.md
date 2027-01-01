@@ -1,9 +1,11 @@
-# 0. 开发环境
+# Spring Boot整合WebSocket实现实时消息推送
+
+## 0. 开发环境
 
 - JDK：1.8
 - Spring Boot：2.1.1.RELEASE
 
-# 1. 引入依赖
+## 1. 引入依赖
 
 ```xml
         <dependency>
@@ -12,7 +14,7 @@
         </dependency>
 ```
 
-# 2. 新建WebSocket配置类
+## 2. 新建WebSocket配置类
 
 ```java
 import org.springframework.context.annotation.Bean;
@@ -35,7 +37,7 @@ public class WebSocketConfig {
 }
 ```
 
-# 3. 新建WebSocket服务类
+## 3. 新建WebSocket服务类
 
 ```java
 package cn.wbnull.springbootdemo.service;
@@ -133,7 +135,7 @@ public class WebSocketService {
 }
 ```
 
-# 4. 新建Web端连接页面
+## 4. 新建Web端连接页面
 
 ```html
 <!DOCTYPE html>
@@ -202,7 +204,7 @@ public class WebSocketService {
 </html>
 ```
 
-# 5. 设置后端消息推送
+## 5. 设置后端消息推送
 
 为便于测试，直接修改WebSocketService，当收到前台消息时，直接给前台发送消息
 
@@ -215,7 +217,7 @@ public class WebSocketService {
     }
 ```
 
-# 6. 测试
+## 6. 测试
 
 浏览器访问http://127.0.0.1:8090/，页面显示如下：
 
@@ -254,7 +256,7 @@ public class WebSocketService {
 
 点击关闭连接，可以正常关闭
 
-# 7. 服务保活
+## 7. 服务保活
 
 对于实时消息推送相关服务，都存在保活问题。这里我们采用心跳保活。 修改WebSocketService类
 
@@ -382,7 +384,7 @@ public class WebSocketService {
 }
 ```
 
-# 8. 新增定时任务
+## 8. 新增定时任务
 
 新增定时任务，定时给连接到WebSocket的终端发送消息，超过指定次数未回应的终端视为离线，主动关闭连接。
 
@@ -409,7 +411,7 @@ public class WebSocketScheduled {
 
 同样的，前台也需要定时心跳WebSocket，这里不做赘述。
 
-# 9. Bean注入
+## 9. Bean注入
 
 WebSocket服务类中，使用@Autowired直接注入Service或普通Bean时，会报空指针错误。这是因为Spring管理对象时使用单例模式，但WebSocket服务为多对象。
 

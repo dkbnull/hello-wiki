@@ -1,6 +1,8 @@
+# 配置MySQL远程连接
+
 以下为通过创建远程访问用户方式授权远程访问
 
-# 创建用户并赋予权限
+## 创建用户并赋予权限
 
 格式：`grant 权限 on 数据库对象 to 用户@IP(或者相应正则)`
 注：可以赋予 `select,delete,update,insert,index` 等权限精确到某一个数据库某一个表。
@@ -30,14 +32,14 @@ GRANT ALL PRIVILEGES ON *.* TO 'remote_user'@'%' WITH GRANT OPTION;
 > GRANT ALL PRIVILEGES ON *.* TO 'remote_user'@'%' IDENTIFIED BY 'password' WITH GRANT OPTION;
 > ```
 
-# 刷新权限
+## 刷新权限
 
 ```sql
 -- 刷新权限
 FLUSH PRIVILEGES;
 ```
 
-# 查看权限
+## 查看权限
 
 ```sql
 SELECT user,host FROM mysql.user; 

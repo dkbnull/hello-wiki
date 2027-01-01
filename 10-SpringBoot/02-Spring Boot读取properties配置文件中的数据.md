@@ -1,6 +1,8 @@
+# Spring Boot读取properties配置文件中的数据
+
 **<font size=6>Spring Boot最常用的3种读取properties配置文件中数据的方法：</font>**
 
-# 使用@Value注解读取
+## 使用@Value注解读取
 
 读取properties配置文件时，默认读取的是**application.properties**。
 
@@ -104,7 +106,7 @@ public class GatewayController {
 org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'configBeanValue': Injection of autowired dependencies failed; nested exception is java.lang.IllegalArgumentException: Could not resolve placeholder 'demo.name' in value "${demo.name}"
 ~~~
 
-# 使用Environment读取
+## 使用Environment读取
 
 application.properties：
 
@@ -167,7 +169,7 @@ spring.messages.encoding=UTF-8
 
 ![1562770462800](./assets/02-Spring%20Boot读取properties配置文件中的数据.assets/1562770462800.png)
 
-# 使用@ConfigurationProperties注解读取
+## 使用@ConfigurationProperties注解读取
 
 在实际项目中，当项目需要注入的变量值很多时，上述所述的两种方法工作量会变得比较大，这时候我们通常使用基于类型安全的配置方式，将properties属性和一个Bean关联在一起，即使用注解\@ConfigurationProperties读取配置文件数据。
 

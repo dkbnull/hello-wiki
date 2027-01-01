@@ -1,9 +1,11 @@
-# 0 开发环境
+# Spring Boot跨域问题解决
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
 
-# 1 跨域请求
+## 1 跨域请求
 
 在请求时，如果出现了以下情况中的任意一种，那么它就是跨域请求：
 
@@ -13,16 +15,16 @@
 
 **端口不同；**
 
-# 2 跨域问题演示
+## 2 跨域问题演示
 
-## 2.1 配置端口
+### 2.1 配置端口
 
 ~~~yml
 server:
   port: 8090
 ~~~
 
-## 2.2 新建访问接口
+### 2.2 新建访问接口
 
 ~~~java
 @RestController
@@ -36,7 +38,7 @@ public class UserController {
 }
 ~~~
 
-## 2.3 新建前端页面
+### 2.3 新建前端页面
 
 新建前端页面**login.html**
 
@@ -92,13 +94,13 @@ public class UserController {
 </html>
 ~~~
 
-## 2.4 测试
+### 2.4 测试
 
 启动服务，然后直接本地双击打开**login.html**，点击登录按钮，如下所示，出现跨域问题
 
 ![image-20240428171918963](./assets/21-Spring%20Boot%E8%B7%A8%E5%9F%9F%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3.assets/image-20240428171918963.png)
 
-# 3 解决办法
+## 3 解决办法
 
 通常跨域问题使用以下6个方法解决
 
@@ -109,11 +111,11 @@ public class UserController {
 * **通过实现 ResponseBodyAdvice 实现跨域；**
 * **使用过滤器来实现跨域；**
 
-## 3.1 通过@CrossOrigin注解跨域
+### 3.1 通过@CrossOrigin注解跨域
 
 **@CrossOrigin注解可以修饰类和方法。当修饰类时，表示此类中的所有接口都可以跨域；当修饰方法时，表示此方法可以跨域**，
 
-### 3.1.1 调整接口类
+#### 3.1.1 调整接口类
 
 ~~~java
 @RestController
@@ -128,19 +130,19 @@ public class UserController {
 }
 ~~~
 
-### 3.1.2 测试
+#### 3.1.2 测试
 
 启动服务，访问页面，点击登录按钮，接口访问成功
 
 ![image-20240428171959021](./assets/21-Spring%20Boot%E8%B7%A8%E5%9F%9F%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3.assets/image-20240428171959021.png)
 
-### 3.1.3 优缺点
+#### 3.1.3 优缺点
 
 优点：实现跨域非常简单
 
 缺点：只能实现局部跨域，当一个项目中存在多个类时，需要给所有类上都添加此注解，比较麻烦
 
-## 3.2 通过配置文件跨域
+### 3.2 通过配置文件跨域
 
 **通过配置文件的方式可实现全局跨域**
 
@@ -163,7 +165,7 @@ public class CorsConfig implements WebMvcConfigurer {
 }
 ~~~
 
-## 3.3 通过CorsFilter跨域
+### 3.3 通过CorsFilter跨域
 
 **可实现全局跨域**
 
@@ -200,7 +202,7 @@ public class GlobalCorsFilter {
 }
 ~~~
 
-## 3.4 通过Response跨域
+### 3.4 通过Response跨域
 
 **解决跨域问题最原始的方式，支持任意版本的Spring Boot。但也是局部跨域，仅支持方法级别的跨域**
 
@@ -218,7 +220,7 @@ public class UserController {
 }
 ~~~
 
-## 3.5 通过ResponseBodyAdvice跨域
+### 3.5 通过ResponseBodyAdvice跨域
 
 **通过重写ResponseBodyAdvice接口中的beforeBodyWrite（返回之前重写）方法，可以对所有的接口设置跨域**
 
@@ -249,11 +251,11 @@ public class CorsResponseBodyAdvice implements ResponseBodyAdvice {
 }
 ~~~
 
-## 3.6 使用过滤器跨域
+### 3.6 使用过滤器跨域
 
 实现方式同3.5，不再赘述
 
-# 4 原理
+## 4 原理
 
 跨域问题本质上是浏览器的行为，它的初衷是为了保证用户的访问安全，防止被恶意网站窃取数据。因此解决跨域问题就只是需要告诉浏览器这是一个安全的请求就可以了，告诉浏览器“我是自己人”。
 

@@ -1,4 +1,6 @@
-# 0. 开发环境
+# Spring Cloud整合Spring Boot服务提供者和服务消费者
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -8,9 +10,9 @@
 
 - Spring Cloud：Finchley.RELEASE
 
-# 1. 新建父Maven工程
+## 1. 新建父Maven工程
 
-## 1.1 新建Maven工程
+### 1.1 新建Maven工程
 
 ![1554996435983](./assets/01-Spring%20Cloud整合Spring%20Boot(服务提供者和服务消费者).assets/1554996435983.png)
 
@@ -24,13 +26,13 @@
 
 
 
-## 1.2 删除src文件夹
+### 1.2 删除src文件夹
 
 ![1554996827314](./assets/01-Spring%20Cloud整合Spring%20Boot(服务提供者和服务消费者).assets/1554996827314.png)
 
 
 
-## 1.3 引入依赖
+### 1.3 引入依赖
 
 父Maven工程pom文件定义为父pom文件，并引入依赖
 
@@ -82,9 +84,9 @@
 </project>
 ~~~
 
-# 2. 新建Spring Boot服务提供者
+## 2. 新建Spring Boot服务提供者
 
-## 2.1 新建Spring Boot服务
+### 2.1 新建Spring Boot服务
 
 右键SpringCloudDemo-->New-->Module，选择Maven项目
 
@@ -94,7 +96,7 @@
 
 ![1554999091615](./assets/01-Spring%20Cloud整合Spring%20Boot(服务提供者和服务消费者).assets/1554999091615.png)
 
-## 2.2 引入依赖
+### 2.2 引入依赖
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -121,7 +123,7 @@
 </project>
 ~~~
 
-## 2.3 新建Spring Boot入口类
+### 2.3 新建Spring Boot入口类
 
 ~~~java
 package cn.wbnull.springbootprovider;
@@ -138,7 +140,7 @@ public class SpringBootProviderApplication {
 }
 ~~~
 
-## 2.4 新建application.yml
+### 2.4 新建application.yml
 
 resources 文件夹下新建application.yml
 
@@ -153,7 +155,7 @@ spring:
     name: spring-boot-provider
 ~~~
 
-## 2.5 新建控制器类
+### 2.5 新建控制器类
 
 ~~~java
 package cn.wbnull.springbootprovider.controller;
@@ -173,7 +175,7 @@ public class GatewayController {
 }
 ~~~
 
-## 2.6 目录结构
+### 2.6 目录结构
 
 Spring Boot 服务目录结构如下
 
@@ -181,15 +183,15 @@ Spring Boot 服务目录结构如下
 
 
 
-# 3. 新建Spring Boot服务消费者
+## 3. 新建Spring Boot服务消费者
 
-## 3.1 新建Spring Boot消费者
+### 3.1 新建Spring Boot消费者
 
 与创建Spring Boot服务提供者类似，新建Spring Boot服务消费者
 
 ![1554999771486](./assets/01-Spring%20Cloud整合Spring%20Boot(服务提供者和服务消费者).assets/1554999771486.png)
 
-## 3.2 引入依赖
+### 3.2 引入依赖
 
 与Spring Boot服务提供者依赖类似
 
@@ -218,7 +220,7 @@ Spring Boot 服务目录结构如下
 </project>
 ~~~
 
-## 3.3 新建Spring Boot入口类
+### 3.3 新建Spring Boot入口类
 
 这里要注意，与Spring Boot服务提供者入口类不同，服务消费者入口类新增了一段代码。
 
@@ -246,7 +248,7 @@ public class SpringBootConsumerApplication {
 }
 ~~~
 
-## 3.4 新建application.yml
+### 3.4 新建application.yml
 
 ~~~yml
 server:
@@ -259,7 +261,7 @@ spring:
     name: spring-boot-consumer
 ~~~
 
-## 3.5 新建控制器类
+### 3.5 新建控制器类
 
 这里的gateway()方法没有自己的实现，而是去调用了服务提供者的gateway()方法。
 
@@ -286,7 +288,7 @@ public class GatewayController {
 }
 ~~~
 
-# 4. 测试
+## 4. 测试
 
 我们先启动服务提供者，再启动服务消费者，然后浏览器访问 http://127.0.0.1:8082/springbootconsumer/gateway ，获取到正确结果。到这，一个简单Spring Cloud 项目的服务提供者和服务消费者就完成了。
 

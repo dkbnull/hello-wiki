@@ -1,3 +1,5 @@
+# 深入理解Spring两大特性-IoC和AOP
+
 众所周知，Spring拥有两大特性：**IoC和AOP**。
 
 **IoC，英文全称Inversion of Control，意为控制反转。AOP，英文全称Aspect-Oriented Programming，意为面向切面编程**。
@@ -8,7 +10,7 @@ Spring核心容器的主要组件是Bean工厂（BeanFactory），Bean工厂使�
 
 下面，我们简要说明下这两大特性。
 
-# Spring常用注解
+## Spring常用注解
 
 在具体介绍IoC和AOP之前，我们先简要说明下Spring常用注解
 
@@ -39,7 +41,7 @@ Spring核心容器的主要组件是Bean工厂（BeanFactory），Bean工厂使�
 <font color='red'>当我们想按类型进行自动装配时，就用@Autowired；当我们想按名称（beanID）进行自动装配时，就用@Resource；当我们需要根据比如配置信息等来动态装配不同的组件时，可以用getBean("beanID")。</font>
 
 到这里，如果对这些注解，或是自动装配不太理解，可以继续往下，看完 控制反转(IoC) 内容后再回来理解这里的内容。
-# 控制反转(IoC)
+## 控制反转(IoC)
 
 <font color='red'>控制反转，简单点说，就是创建对象的控制权，被反转到了Spring框架上。</font>
 
@@ -72,11 +74,11 @@ IoC的主要实现方式有两种：依赖查找、依赖注入。
 
 依赖注入，组件不做定位查询，只提供标准的Java方法让容器去决定依赖关系。容器全权负责组件的装配，把符合依赖关系的对象通过Java Bean属性或构造方法传递给需要的对象。
 
-## IoC容器
+### IoC容器
 
 IoC容器：具有依赖注入功能的容器，可以创建对象的容器。IoC容器负责实例化、定位、配置应用程序中的对象并建立这些对象之间的依赖。
 
-## 依赖注入
+### 依赖注入
 
 **DI，英文全称，Dependency Injection，意为依赖注入。**
 
@@ -174,7 +176,7 @@ public class BaseController {
 }
 ~~~
 
-# 面向切面编程(AOP)
+## 面向切面编程(AOP)
 
 面向切面编程（AOP）就是纵向的编程。比如业务A和业务B现在需要一个相同的操作，传统方法我们可能需要在A、B中都加入相关操作代码，而应用AOP就可以只写一遍代码，A、B共用这段代码。并且，当A、B需要增加新的操作时，可以在不改动原代码的情况下，灵活添加新的业务逻辑实现。
 
@@ -182,7 +184,7 @@ public class BaseController {
 
 AOP主要应用于<font color='red'>签名验签、参数校验、日志记录、事务控制、权限控制、性能统计、异常处理等地。</font>
 
-## AOP涉及名词
+### AOP涉及名词
 
 **切面（Aspect）**：共有功能的实现。如日志切面、权限切面、验签切面等。<font color='red'>在实际开发中通常是一个存放共有功能实现的标准Java类。当Java类使用了\@Aspect注解修饰时，就能被AOP容器识别为切面。</font>
 
@@ -200,7 +202,7 @@ AOP主要应用于<font color='red'>签名验签、参数校验、日志记录�
 
 **织入（Weaving）**：将切面应用到目标对象从而创建一个新的代理对象的过程。这个过程可以发生在编译时、类加载时、运行时。Spring是在运行时完成织入，运行时织入通过Java语言的反射机制与动态代理机制来动态实现。
 
-## Pointcut用法
+### Pointcut用法
 
 Pointcut格式为：
 
@@ -231,7 +233,7 @@ private void sign() {
 }
 ~~~
 
-## 一个例子
+### 一个例子
 
 以[Spring Boot使用AOP实现拦截器](https://blog.csdn.net/dkbnull/article/details/82847647)中的AOP为例
 

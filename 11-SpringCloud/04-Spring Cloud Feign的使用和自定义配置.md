@@ -1,6 +1,8 @@
+# Spring Cloud Feign的使用和自定义配置
+
 在上一篇文章 [Spring Cloud 自定义Eureka Ribbon负载均衡策略](https://blog.csdn.net/dkbnull/article/details/89506462) 中，我们使用Ribbon自定义的策略实现了负载均衡，接下来我们介绍下Spring Cloud的另一种服务调用方式**Feign**。
 
-# 0. 开发环境
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -11,17 +13,17 @@
 - Spring Cloud：Finchley.RELEASE
 
 
-# 1. Feign简介
+## 1. Feign简介
 
 Feign是一个声明式的伪Http Web服务客户端，它使得写Http客户端变得非常简单。使用Feign，只需创建一个接口并注解，就可实现服务间调用。它具有可插拔的注解特性，支持使用Feign注解、JAX-RS注解、Spring MVC注解。Feign默认集成了Ribbon，并结合了Eureka，默认实现了负载均衡。
 
-# 2. 新建Feign服务消费者
+## 2. 新建Feign服务消费者
 
-## 2.1 新建Feign服务消费者
+### 2.1 新建Feign服务消费者
 
 ![1556166874226](./assets/04-Spring%20Cloud%20Feign的使用和自定义配置.assets/1556166874226.png)
 
-## 2.2 引入依赖
+### 2.2 引入依赖
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -56,7 +58,7 @@ Feign是一个声明式的伪Http Web服务客户端，它使得写Http客户端
 </project>
 ~~~
 
-## 2.3 新建application.yml
+### 2.3 新建application.yml
 
 ~~~yml
 server:
@@ -76,7 +78,7 @@ eureka:
       defaultZone: http://localhost:8090/springcloudeureka/eureka/
 ~~~
 
-## 2.4 新建Spring Boot启动类
+### 2.4 新建Spring Boot启动类
 
 这里要注意，启动类需增加类注解**@EnableFeignClients**，表示此项目为Feign客户端
 
@@ -99,7 +101,7 @@ public class SpringBootConsumerFeignApplication {
 }
 ~~~
 
-## 2.5 定义Feign接口
+### 2.5 定义Feign接口
 
 cn.wbnull.springbootconsumer包下新建feign包，再新建**GatewayFeignClient接口类**。
 
@@ -120,7 +122,7 @@ public interface GatewayFeignClient {
 }
 ~~~
 
-## 2.6 新建控制器类
+### 2.6 新建控制器类
 
 cn.wbnull.springbootconsumer包下新建controller包，再新建**GatewayController类**。
 
@@ -149,7 +151,7 @@ public class GatewayController {
 
 这里@Autowired GatewayFeignClient可能会有报错，是因为这个Bean是程序启动时注入的，现在编译器还无法装配，可以不用管，启动程序不会报错。但是如果看着报错不顺眼非要去掉，可以在刚才的GatewayFeignClient接口类增加@Component注解。
 
-## 2.7 测试
+### 2.7 测试
 
 依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-feign。然后浏览器访问http://127.0.0.1:8084/springbootconsumer/gateway，不断刷新，可以到到返回信息正常，且 *hello world,this is spring-boot-provider* 和 *hello world,this is spring-boot-provider-v2* 交替出现。
 
@@ -157,11 +159,11 @@ public class GatewayController {
 
 ![1556169106767](./assets/04-Spring%20Cloud%20Feign的使用和自定义配置.assets/1556169106767.png)
 
-## 2.8 增加传参接口
+### 2.8 增加传参接口
 
 刚才我们服务消费者调用服务提供者的接口，都是没有参数的，下面我们新建一个带参数的接口进行测试。
 
-### 2.8.1 修改spring-boot-provider
+#### 2.8.1 修改spring-boot-provider
 
 spring-boot-provider服务GatewayController类增加如下代码
 
@@ -172,7 +174,7 @@ spring-boot-provider服务GatewayController类增加如下代码
     }
 ~~~
 
-### 2.8.2 修改spring-boot-provider-v2
+#### 2.8.2 修改spring-boot-provider-v2
 
 spring-boot-provider-v2服务GatewayController类增加如下代码
 
@@ -183,7 +185,7 @@ spring-boot-provider-v2服务GatewayController类增加如下代码
     }
 ~~~
 
-### 2.8.3修改spring-boot-consumer-feign
+#### 2.8.3修改spring-boot-consumer-feign
 
 1、spring-boot-consumer-feign服务GatewayFeignClient类增加如下代码
 
@@ -201,7 +203,7 @@ spring-boot-provider-v2服务GatewayController类增加如下代码
     }
 ~~~
 
-### 2.8.4 测试
+#### 2.8.4 测试
 
 依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-feign。然后打开Postman，配置如下，不断点击Send按钮，可以看到返回信息正常，且 *hello world,this is spring-boot-provider. name is 测试name* 和 *hello world,this is spring-boot-provider-v2. name is 测试name* 交替出现。
 
@@ -209,7 +211,7 @@ spring-boot-provider-v2服务GatewayController类增加如下代码
 
 ![1556176314309](./assets/04-Spring%20Cloud%20Feign的使用和自定义配置.assets/1556176314309.png)
 
-# 3. 自定义Feign配置
+## 3. 自定义Feign配置
 
 上篇我们自定义Ribbon负载均衡策略时，会出现包扫描的问题，Feign自定义配置也同样存在这个问题，这里我们不再赘述，直接使用注解 **@ComponentScan** 自定义扫描类。但是与上篇不同，我们这里自定义一个注解，当Java类使用了该注解时，@ComponentScan就会忽略扫描。
 
@@ -222,7 +224,7 @@ public @interface ComponentScanExclude {
 }
 ~~~
 
-## 3.1 自定义配置类
+### 3.1 自定义配置类
 
 config包下新建GlobalConfiguration类
 
@@ -244,13 +246,13 @@ public class GlobalConfiguration {
 }
 ~~~
 
-### 3.1.1 Contract
+#### 3.1.1 Contract
 
 我们可以看到 GlobalConfiguration 类的 GlobalContract() 方法返回了一个 Contract 对象，Contract 表示契约，说白了，就是一个注解解释器。前面我们说过，Feign支持使用Feign注解、JAX-RS注解、Spring MVC注解。Contract 可以帮助我们将这些注解解释成Feign能够理解的Http请求。我们也可以通过自定义一个Contract 解释器来实现我们自己的注解，这个放到后面介绍，本篇不做赘述。
 
 Feign一开始默认使用的契约是Spring MVC，所以我们前面测试使用的都是Spring MVC注解。但现在我们return new Contract.Default()，Contract.Default()默认使用的契约是Feign，所以我们也对应的要修改成Feign注解。
 
-## 3.2 加载自定义配置
+### 3.2 加载自定义配置
 
 修改GatewayFeignClient类，@FeignClient 注解引入自定义配置类，并且将接口注解修改成Feign注解
 
@@ -275,15 +277,15 @@ public interface GatewayFeignClient {
 }
 ~~~
 
-## 3.3 测试
+### 3.3 测试
 
 依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-feign。然后浏览器访问http://127.0.0.1:8084/springbootconsumer/gateway，不断刷新，跟刚才测试结果相同；Postman配置跟刚才一样，不断点击Send，跟刚才测试结果相同。
 
-## 3.4 增加application/json方式传参接口
+### 3.4 增加application/json方式传参接口
 
 下面我们再新建一个application/json方式传参的接口进行测试。
 
-### 3.4.1 修改spring-boot-provider
+#### 3.4.1 修改spring-boot-provider
 
 spring-boot-provider服务GatewayController类增加如下代码
 
@@ -296,7 +298,7 @@ spring-boot-provider服务GatewayController类增加如下代码
     }
 ~~~
 
-### 3.4.2 修改spring-boot-provider-v2
+#### 3.4.2 修改spring-boot-provider-v2
 
 spring-boot-provider-v2服务GatewayController类增加如下代码
 
@@ -309,7 +311,7 @@ spring-boot-provider-v2服务GatewayController类增加如下代码
     }
 ```
 
-### 3.4.3修改spring-boot-consumer-feign
+#### 3.4.3修改spring-boot-consumer-feign
 
 1、spring-boot-consumer-feign服务GatewayFeignClient类增加如下代码
 
@@ -328,7 +330,7 @@ spring-boot-provider-v2服务GatewayController类增加如下代码
     }
 ```
 
-### 2.8.4 测试
+#### 2.8.4 测试
 
 依次启动spring-cloud-eureka，spring-boot-provider，spring-boot-provider-v2，spring-boot-consumer-feign。然后打开Postman，配置如下，不断点击Send按钮，可以看到返回信息正常，且两组返回信息交替出现。
 

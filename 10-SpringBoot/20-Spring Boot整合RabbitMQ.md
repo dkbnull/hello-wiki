@@ -1,13 +1,15 @@
-# 0 开发环境
+# Spring Boot整合RabbitMQ
+
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
 - RabbitMQ：3.13.1
 - Erlang：26.2.4
 
-# 1 安装RabbitMQ
+## 1 安装RabbitMQ
 
-## 1.1 安装RabbitMQ
+### 1.1 安装RabbitMQ
 
 下载地址：[https://www.rabbitmq.com/docs/download](https://www.rabbitmq.com/docs/download)
 
@@ -17,7 +19,7 @@ Windows下载地址：[https://github.com/rabbitmq/rabbitmq-server/releases/down
 
 ![1713582383419](./assets/20-Spring Boot整合RabbitMQ.assets/1713582383419.png)
 
-## 1.2 安装Erlang
+### 1.2 安装Erlang
 
 Erlang下载地址：[https://www.erlang.org/downloads](https://www.erlang.org/downloads)
 
@@ -29,7 +31,7 @@ Erlang下载地址：[https://www.erlang.org/downloads](https://www.erlang.org/d
 
 ![image-20240409001640108](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409001640108.png)
 
-## 1.3 启用RabbitMQ管理界面
+### 1.3 启用RabbitMQ管理界面
 
 默认情况下，RabbitMQ没有启用web端客户端插件，需要启用才可以生效
 
@@ -51,15 +53,15 @@ rabbitmq-plugins enable rabbitmq_management
 
 ![1713583866476](./assets/20-Spring Boot整合RabbitMQ.assets/1713583866476.png)
 
-# 2 广播模式Fanout
+## 2 广播模式Fanout
 
 Fanout，发布订阅模式，是一种广播机制，是没有路由key的模式。
 
-## 2.1 新建生产者
+### 2.1 新建生产者
 
 新建module **spring-boot-rabbitmq-producer**
 
-### 2.1.1 引入依赖
+#### 2.1.1 引入依赖
 
 ~~~xml
 <dependency>
@@ -68,7 +70,7 @@ Fanout，发布订阅模式，是一种广播机制，是没有路由key的模�
 </dependency>
 ~~~
 
-### 2.1.2 配置RabbitMQ
+#### 2.1.2 配置RabbitMQ
 
 ~~~yml
 server:
@@ -84,7 +86,7 @@ spring:
     port: 5672
 ~~~
 
-### 2.1.3 新建配置类
+#### 2.1.3 新建配置类
 
 ~~~java
 @Configuration
@@ -157,7 +159,7 @@ public class RabbitMqFanoutConfig {
 }
 ~~~
 
-### 2.1.4 新建生产者服务
+#### 2.1.4 新建生产者服务
 
 ~~~java
 @Service
@@ -178,7 +180,7 @@ public class UserService {
 }
 ~~~
 
-### 2.1.5 新建测试类
+#### 2.1.5 新建测试类
 
 ~~~java
 @SpringBootTest(classes = RabbitMqProducerApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -198,11 +200,11 @@ public class RabbitMqProducerApplicationTest {
 
 ![image-20240409010229771](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409010229771.png)
 
-## 2.2 新建消费者
+### 2.2 新建消费者
 
 新建module **spring-boot-rabbitmq-consumer**
 
-### 2.2.1 引入依赖
+#### 2.2.1 引入依赖
 
 ~~~xml
 <dependency>
@@ -211,7 +213,7 @@ public class RabbitMqProducerApplicationTest {
 </dependency>
 ~~~
 
-### 2.2.2 配置RabbitMQ
+#### 2.2.2 配置RabbitMQ
 
 ~~~yml
 server:
@@ -227,7 +229,7 @@ spring:
     port: 5672
 ~~~
 
-### 2.2.3 新建短信消费服务
+#### 2.2.3 新建短信消费服务
 
 ~~~java
 @RabbitListener(queues = "sms.fanout.queue")
@@ -248,7 +250,7 @@ public class FanoutSmsService {
 }
 ~~~
 
-### 2.2.4 新建邮件消费服务
+#### 2.2.4 新建邮件消费服务
 
 ~~~java
 @RabbitListener(queues = "email.fanout.queue")
@@ -269,7 +271,7 @@ public class FanoutEmailService {
 }
 ~~~
 
-### 2.2.5 新建微信消费服务
+#### 2.2.5 新建微信消费服务
 
 ~~~java
 @RabbitListener(queues = "wechat.fanout.queue")
@@ -290,7 +292,7 @@ public class FanoutWechatService {
 }
 ~~~
 
-## 2.3 测试
+### 2.3 测试
 
 新建启动类，启动服务，控制台输出如下，消费者成功接收到消息
 
@@ -304,13 +306,13 @@ RabitMQ中消息为0
 
 ![image-20240409012240606](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409012240606.png)
 
-# 3 路由模式Direct
+## 3 路由模式Direct
 
 有routing-key的匹配模式，Direct模式是Fanout模式上的一种叠加，增加了路由RoutingKey的模式。
 
-## 3.1 消费者
+### 3.1 消费者
 
-### 3.1.1 新建短信消费服务
+#### 3.1.1 新建短信消费服务
 
 这里，我们不在生产者中使用配置类来绑定交换机和队列了，直接在消费者中使用注解来绑定
 
@@ -345,7 +347,7 @@ public class DirectSmsService {
 }
 ~~~
 
-### 3.1.2 新建邮件消费服务
+#### 3.1.2 新建邮件消费服务
 
 ~~~java
 @RabbitListener(bindings = @QueueBinding(
@@ -369,7 +371,7 @@ public class DirectEmailService {
 }
 ~~~
 
-### 3.1.3 新建微信消费服务
+#### 3.1.3 新建微信消费服务
 
 ~~~java
 @RabbitListener(bindings = @QueueBinding(
@@ -393,9 +395,9 @@ public class DirectWechatService {
 }
 ~~~
 
-## 3.2 生产者
+### 3.2 生产者
 
-### 3.2.1 调整服务类
+#### 3.2.1 调整服务类
 
 ~~~java
 @Service
@@ -418,7 +420,7 @@ public class UserService {
 }
 ~~~
 
-### 3.2.2 调整测试类
+#### 3.2.2 调整测试类
 
 ~~~java
 @SpringBootTest(classes = RabbitMqProducerApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -439,19 +441,19 @@ public class RabbitMqProducerApplicationTest {
 }
 ~~~
 
-## 3.3 测试
+### 3.3 测试
 
 启动消费者服务，执行生产者测试类contextLoadsDirect，消费者成功收到消息并打印
 
 ![image-20240409012453141](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409012453141.png)
 
-# 4 主题模式Topic
+## 4 主题模式Topic
 
 模糊的routing-key的匹配模式，Topic模式是Direct模式上的一种叠加，增加了模糊路由RoutingKey的模式。
 
-## 4.1 消费者
+### 4.1 消费者
 
-### 4.1.1 新建配置类
+#### 4.1.1 新建配置类
 
 一般在生产中，先启动消费者服务，再启动生产者服务，因此我们通常把配置类放在消费者服务中，否则可能导致无队列监听而服务启动失败或报错
 
@@ -526,7 +528,7 @@ public class RabbitMqTopicConfig {
 }
 ~~~
 
-### 4.1.2 新建短信消费服务
+#### 4.1.2 新建短信消费服务
 
 ~~~java
 @RabbitListener(queues = "sms.topic.queue")
@@ -547,7 +549,7 @@ public class TopicSmsService {
 }
 ~~~
 
-### 4.1.3 新建邮件消费服务
+#### 4.1.3 新建邮件消费服务
 
 ~~~java
 @RabbitListener(queues = "email.topic.queue")
@@ -568,7 +570,7 @@ public class TopicEmailService {
 }
 ~~~
 
-### 4.1.4 新建微信消费服务
+#### 4.1.4 新建微信消费服务
 
 ~~~java
 @RabbitListener(queues = "wechat.topic.queue")
@@ -589,9 +591,9 @@ public class TopicWechatService {
 }
 ~~~
 
-## 4.2 生产者
+### 4.2 生产者
 
-### 4.2.1 调整服务类
+#### 4.2.1 调整服务类
 
 ~~~java
     public void registerTopic(String username, String password) {
@@ -604,7 +606,7 @@ public class TopicWechatService {
     }
 ~~~
 
-### 4.2.2 调整测试类
+#### 4.2.2 调整测试类
 
 ~~~java
     @Test
@@ -613,15 +615,15 @@ public class TopicWechatService {
     }
 ~~~
 
-## 4.3 测试
+### 4.3 测试
 
 启动消费者服务，执行生产者测试类contextLoadsTopic，消费者成功收到消息并打印
 
 ![image-20240409215220699](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409215220699.png)
 
-# 5 设置过期时间
+## 5 设置过期时间
 
-## 5.1 调整消费者配置类
+### 5.1 调整消费者配置类
 
 **调整RabbitMqTopicConfig**
 
@@ -643,17 +645,17 @@ public class TopicWechatService {
     }
 ~~~
 
-## 5.2 测试
+### 5.2 测试
 
 启动服务，RabitMQ中队列如下，队列标识为TTL
 
 ![image-20240410091249940](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240410091249940.png)
 
-# 6 消息确认机制
+## 6 消息确认机制
 
 **以下均为生产者module的调整**
 
-## 6.1 调整生产者yml
+### 6.1 调整生产者yml
 
 ~~~yml
 server:
@@ -672,7 +674,7 @@ spring:
     publisher-confirm-type: correlated
 ~~~
 
-## 6.2 新建回调方法
+### 6.2 新建回调方法
 
 ~~~java
 public class MessageConfirmCallback implements RabbitTemplate.ConfirmCallback {
@@ -688,7 +690,7 @@ public class MessageConfirmCallback implements RabbitTemplate.ConfirmCallback {
 }
 ~~~
 
-## 6.3 调整服务类
+### 6.3 调整服务类
 
 ~~~java
     public void registerTopicCallback(String username, String password) {
@@ -703,7 +705,7 @@ public class MessageConfirmCallback implements RabbitTemplate.ConfirmCallback {
     }
 ~~~
 
-## 6.4 调整测试类
+### 6.4 调整测试类
 
 ~~~java
     @Test
@@ -716,7 +718,7 @@ public class MessageConfirmCallback implements RabbitTemplate.ConfirmCallback {
 
 ![image-20240409232214020](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409232214020.png)
 
-# 7 死信队列
+## 7 死信队列
 
 DLX（Dead-Letter-Exchange），称为死信交换机或死信邮箱。
 
@@ -734,7 +736,7 @@ DLX也是一个正常的交换机，和一般的交换机没有区别，它能�
 
 在定义队列的时候设置队列参数 `x-dead-letter-exchange` 指定交换机即可设置为死信队列。
 
-## 7.1 调整消费者配置类
+### 7.1 调整消费者配置类
 
 **调整RabbitMqTopicConfig**
 
@@ -763,13 +765,13 @@ DLX也是一个正常的交换机，和一般的交换机没有区别，它能�
     }
 ~~~
 
-## 7.2 测试
+### 7.2 测试
 
 启动服务，RabitMQ中队列如下，队列标识为DLX
 
 ![image-20240409233808755](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409233808755.png)
 
-## 7.3 调整生产者服务类
+### 7.3 调整生产者服务类
 
 ~~~java
     public void registerTopicDlx(String username, String password) {
@@ -782,7 +784,7 @@ DLX也是一个正常的交换机，和一般的交换机没有区别，它能�
     }
 ~~~
 
-## 7.4 调整生产者测试类
+### 7.4 调整生产者测试类
 
 ~~~java
     @Test
@@ -791,7 +793,7 @@ DLX也是一个正常的交换机，和一般的交换机没有区别，它能�
     }
 ~~~
 
-## 7.5 测试
+### 7.5 测试
 
 **关闭消费者服务**，执行生产者测试类contextLoadsTopicDlx
 
@@ -803,7 +805,7 @@ DLX也是一个正常的交换机，和一般的交换机没有区别，它能�
 
 ![image-20240409234916197](./assets/20-Spring%20Boot%E6%95%B4%E5%90%88RabbitMQ.assets/image-20240409234916197.png)
 
-## 7.6 新建死信消费服务
+### 7.6 新建死信消费服务
 
 消费者新建
 
@@ -824,7 +826,7 @@ public class TopicDlxService {
 }
 ~~~
 
-## 7.7 测试
+### 7.7 测试
 
 再启动消费者服务，成功接收死信队列中消息
 

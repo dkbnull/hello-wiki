@@ -1,4 +1,6 @@
-# 0. 开发环境
+# Spring Cloud 路由网关和过滤器 Zuul
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -8,7 +10,7 @@
 
 - Spring Cloud：Finchley.RELEASE
 
-# 1. Zuul简介
+## 1. Zuul简介
 
 Zuul是Netflix开源的一个基于JVM路由和服务端的API Gateway服务器，是一个负载均衡器。
 
@@ -16,7 +18,7 @@ Zuul的主要功能是路由转发和过滤器。路由转发功能是微服务�
 
 Zuul默认整合了Ribbon，实现了负载均衡。
 
-## 1.1 Zuul功能
+### 1.1 Zuul功能
 
 * Authentication：认证
 * Insights：洞察
@@ -29,13 +31,13 @@ Zuul默认整合了Ribbon，实现了负载均衡。
 * Static Response handling：静态响应处理
 * Active/Active traffic management：主动/主动交通管理
 
-# 2.路由转发
+## 2.路由转发
 
-## 2.1 新建路由网关服务
+### 2.1 新建路由网关服务
 
 新建路由网关服务**spring-cloud-zuul**
 
-## 2.2 引入依赖
+### 2.2 引入依赖
 
 ~~~xml
         <dependency>
@@ -48,7 +50,7 @@ Zuul默认整合了Ribbon，实现了负载均衡。
         </dependency>
 ~~~
 
-## 2.3 新建启动类
+### 2.3 新建启动类
 
 **@EnableZuulProxy** 注解表示开启Zuul功能。
 
@@ -71,7 +73,7 @@ public class SpringCloudZuulApplication {
 }
 ~~~
 
-## 2.4 新建application.yml
+### 2.4 新建application.yml
 
 ~~~yml
 server:
@@ -100,7 +102,7 @@ zuul:
       serviceId: spring-boot-provider
 ~~~
 
-## 2.5 测试
+### 2.5 测试
 
 依次启动spring-cloud-eureka、spring-boot-provider、spring-boot-provider-v2、spring-cloud-zuul
 
@@ -112,7 +114,7 @@ zuul:
 
 * springbootprovider/gateway 是 spring-boot-provider 服务的接口访问地址（server.servlet.context-path/接口名），与之前相同，serviceId替换的只是ip:port部分。
 
-## 2.6 路由配置方式2
+### 2.6 路由配置方式2
 
 也可以使用如下方式配置路由地址
 
@@ -131,11 +133,11 @@ zuul:
 
 浏览器访问 <http://127.0.0.1:8091/springcloudzuul/zuul-a/gateway> ，返回 *hello world,this is spring-boot-provider* ;浏览器访问 <http://127.0.0.1:8091/springcloudzuul/zuul-b/gateway> ，返回 *hello world,this is spring-boot-provider-v2* ，路由成功。
 
-# 3. 服务过滤
+## 3. 服务过滤
 
 刚才我们已经说过，Zuul的主要功能是路由转发和过滤器，现在我们来介绍下过滤器。
 
-## 3.1 新建过滤器类
+### 3.1 新建过滤器类
 
 *cn.wbnull.springcloudzuul* 包下新建 **filter** 包，再新建 **GlobalFilter** 类，并 **注入到IoC容器中**。
 
@@ -196,13 +198,13 @@ public class GlobalFilter extends ZuulFilter {
 * shouldFilter()：是否需要过滤，可以丰富代码进行逻辑判断，true：过滤；false：不过滤。就像上面示例代码中不进行逻辑判断直接 return true 表示所有路由都过滤。
 * run()：过滤器具体逻辑实现。
 
-## 3.2 测试
+### 3.2 测试
 
 依次启动spring-cloud-eureka、spring-boot-provider、spring-boot-provider-v2、spring-cloud-zuul，浏览器访问 <http://127.0.0.1:8091/springcloudzuul/zuul-a/springbootprovider/gateway> ，返回 **error: token is null** 。
 
 我们换Postman，Header加上token，再次请求，返回正常，且 *hello world,this is spring-boot-provider* 和 *hello world,this is spring-boot-provider-v2* 交替返回，过滤成功。
 
-# 4. Zuul整合Hystrix
+## 4. Zuul整合Hystrix
 
 上面我们测试，路由配置的是服务提供者的地址，这样我们之前配置的负载均衡策略、断路器就都无法生效了。
 
@@ -220,7 +222,7 @@ eureka:
 
 其他配置不变。
 
-## 4.1 修改spring-cloud-zuul
+### 4.1 修改spring-cloud-zuul
 
 修改 **spring-cloud-zuul** 服务 **application.yml** 配置文件
 
@@ -238,7 +240,7 @@ zuul:
       serviceId: spring-boot-consumer-feign-hystrix
 ~~~
 
-## 4.2 测试
+### 4.2 测试
 
 1、依次启动 spring-cloud-eureka、spring-boot-provider、spring-boot-provider-v2、spring-boot-consumer-feign-hystrix、spring-cloud-zuul，使用Postman进行测试，测试地址：http://127.0.0.1:8091/springcloudzuul/zuul-a/springbootconsumer/users ，Header加上token，可以看到返回正常，且两组返回信息交替返回。
 

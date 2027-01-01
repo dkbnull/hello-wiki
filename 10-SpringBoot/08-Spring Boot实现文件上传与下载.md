@@ -1,4 +1,6 @@
-# 0. 开发环境
+# Spring Boot实现文件上传与下载
+
+## 0. 开发环境
 
 - IDE：IntelliJ IDEA 2017.1 x64
 
@@ -8,9 +10,9 @@
 
   <br>
 
-# 1. 文件下载
+## 1. 文件下载
 
-## 1.1 新建服务类
+### 1.1 新建服务类
 
 ~~~java
 import cn.wbnull.springbootdemo.boot.GlobalException;
@@ -59,7 +61,7 @@ public class LogService {
 }
 ~~~
 
-## 1.2 新建控制器类
+### 1.2 新建控制器类
 
 ~~~java
 import cn.wbnull.springbootdemo.service.LogService;
@@ -94,7 +96,7 @@ public class LogController {
 }
 ~~~
 
-## 1.3 测试
+### 1.3 测试
 
 上面接口是要下载logs文件夹下日志文件，以log_20190218.log日志文件为例，浏览器直接访问 http://127.0.0.1:8090/springbootdemo/log/download/log_20190218.log 即可完成下载。
 
@@ -104,9 +106,9 @@ public class LogController {
 
 <br>
 
-# 2. 单文件上传
+## 2. 单文件上传
 
-## 2.1 新建服务类
+### 2.1 新建服务类
 
 ~~~java
 import cn.wbnull.springbootdemo.boot.GlobalException;
@@ -148,7 +150,7 @@ public class LogService {
 }
 ~~~
 
-## 2.2 新建控制器类
+### 2.2 新建控制器类
 
 ~~~java
 import cn.wbnull.springbootdemo.service.LogService;
@@ -182,7 +184,7 @@ public class LogController {
 }
 ~~~
 
-## 2.3 新建HTML页面
+### 2.3 新建HTML页面
 
 log-upload.html
 
@@ -203,7 +205,7 @@ log-upload.html
 </html>
 ~~~
 
-## 2.4 测试
+### 2.4 测试
 
 浏览器打开页面 http://127.0.0.1:8090/springbootdemo/log-upload.html
 
@@ -217,11 +219,11 @@ log-upload.html
 
 ![1553699028192](./assets/08-Spring%20Boot实现文件上传与下载.assets/1553699028192.png)
 
-## 2.5 Java客户端上传文件
+### 2.5 Java客户端上传文件
 
 上面我们上传文件的客户端为HTML页面，但我们实际生产中未必是WebAPP，这时我们可以通过模拟发送浏览器HTTP请求来实现上传文件。
 
-### 2.5.1 引入依赖
+#### 2.5.1 引入依赖
 
 ~~~xml
         <dependency>
@@ -231,7 +233,7 @@ log-upload.html
         </dependency>
 ~~~
 
-### 2.5.2 新建Java客户端
+#### 2.5.2 新建Java客户端
 
 ~~~java
 import org.apache.commons.httpclient.HttpClient;
@@ -284,14 +286,14 @@ MultipartRequestEntity multipartRequestEntity = new MultipartRequestEntity(parts
 postMethod.setRequestEntity(multipartRequestEntity);
 ~~~
 
-以下两行代码表示设定参数名称和值，类似form表单中的<input name="file” type="file" />
+以下两行代码表示设定参数名称和值，类似form表单中的`<input name="file" type="file" />`
 
 ~~~java
 FilePart filePart = new FilePart("file", new File(pathname));
 Part[] parts = {filePart};
 ~~~
 
-### 2.5.3 测试
+#### 2.5.3 测试
 
 测试类运行成功。
 
@@ -303,9 +305,9 @@ Part[] parts = {filePart};
 
 <br>
 
-# 3. 多文件上传
+## 3. 多文件上传
 
-## 3.1 新建服务类
+### 3.1 新建服务类
 
 ~~~java
     public JSONObject logUploads(HttpServletRequest request) throws Exception {
@@ -319,7 +321,7 @@ Part[] parts = {filePart};
     }
 ~~~
 
-## 3.2 新建控制器类
+### 3.2 新建控制器类
 
 ~~~java
     /**
@@ -335,7 +337,7 @@ Part[] parts = {filePart};
     }
 ~~~
 
-## 3.3 新建HTML页面
+### 3.3 新建HTML页面
 
 log-uploads.html
 
@@ -358,7 +360,7 @@ log-uploads.html
 </html>
 ~~~
 
-## 3.4 测试
+### 3.4 测试
 
 我们先把之前测试上传的logs_app文件夹整个删除，然后浏览器打开页面 http://127.0.0.1:8090/springbootdemo/log-uploads.html
 
@@ -376,7 +378,7 @@ log-uploads.html
 
 ![1553700894806](./assets/08-Spring%20Boot实现文件上传与下载.assets/1553700894806.png)
 
-## 3.5 Java客户端上传文件
+### 3.5 Java客户端上传文件
 
 这里如果我们也需要Java客户端实现多文件上传，可以仿照2.5实现。
 

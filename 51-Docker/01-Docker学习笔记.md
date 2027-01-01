@@ -1,6 +1,8 @@
+# Docker学习笔记
+
 <h1>Docker 学习笔记</h1>
 
-# Docker概述
+## Docker概述
 
 开发、上线两套环境，应用环境、应用配置
 
@@ -32,7 +34,7 @@ DevOps 开发、运维
 
 **更高效的计算资源利用**
 
-# Docker安装
+## Docker安装
 
 镜像image
 
@@ -97,7 +99,7 @@ systemctl daemon-reload
 systemctl restart docker
 ~~~
 
-## 底层原理
+### 底层原理
 
 Docker是一个Client-Server结构的系统，Docker的守护进程运行在宿主机上，通过Socket从客户端访问。
 
@@ -113,7 +115,7 @@ Docker为什么比VM快
 
 所以说，新建一个容器的时候，docker不需要向虚拟机一样加载一个操作系统内核，避免引导。虚拟机是加载guest os，分钟级别。而docker是利用宿主机的操作系统，省略了这个复杂的过程，秒级。
 
-# Docker命令
+## Docker命令
 
 ~~~shell
 # 显示docker的版本信息
@@ -132,7 +134,7 @@ docker stats
 docker network
 ~~~
 
-## 镜像命令
+### 镜像命令
 
 ~~~shell
 # 查看宿主机上的镜像
@@ -160,7 +162,7 @@ docker rmi -f $(docker images -aq)
 docker image inspect 镜像id:镜像版本
 ~~~
 
-## 容器命令
+### 容器命令
 
 ~~~shell
 # 新建容器并启动
@@ -240,11 +242,11 @@ docker run -d centos
 docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node"  -e ES_JAVA_OPTS="-Xms64m -Xmx512m" elasticsearch:tag
 ~~~
 
-## 操作命令
+### 操作命令
 
 
 
-## 可视化
+### 可视化
 
 * portainer	docker图形化界面管理工具
 
@@ -256,13 +258,13 @@ docker run -d -p 9000:9000 --restart=always -v /var/run/docker.sock:/var/run/doc
 
 * Rancher
 
-# Docker镜像
+## Docker镜像
 
-## 镜像是什么
+### 镜像是什么
 
 镜像是一种轻量级、可执行的独立软件包，用来打包软件运行环境和基于运行环境开发的软件，他包含运行某个软件所需的所有内容，包括代码、运行时、库、环境变量和配置文件。
 
-## Docker镜像加载原理
+### Docker镜像加载原理
 
 UnionFS	联合文件系统
 
@@ -280,13 +282,13 @@ Docker镜像默认都是只读的，当容器启动时，一个新的可写层�
 
 所有操作都是基于容器层的
 
-## commit镜像
+### commit镜像
 
 ~~~shell
 docker commit -m="提交的描述信息" -a="作者" 容器id 目标镜像名:[TAG]
 ~~~
 
-# 容器数据卷
+## 容器数据卷
 
 容器之间可以有一个数据共享的技术，Docker容器中产生的数据，同步到本地
 
@@ -294,7 +296,7 @@ docker commit -m="提交的描述信息" -a="作者" 容器id 目标镜像名:[T
 
 **容器的持久化和同步操作，容器间也是可以数据共享的（多个容器挂载同一目录）**
 
-## 使用数据卷
+### 使用数据卷
 
 >  直接使用命令来挂载  -v
 
@@ -302,7 +304,7 @@ docker commit -m="提交的描述信息" -a="作者" 容器id 目标镜像名:[T
 docker run -it -v 主机目录:容器目录
 ~~~
 
-## MySQL的数据持久化
+### MySQL的数据持久化
 
 ~~~shell
 docker pull mysql:5.7
@@ -310,7 +312,7 @@ docker pull mysql:5.7
 docker run -d --name mysql -p 3306:3306 -v /home/mysql/conf:/etc/mysql/conf.d -v /home/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root mysql:5.7
 ~~~
 
-## 匿名、具名挂载
+### 匿名、具名挂载
 
 ~~~shell
 # 匿名挂载
@@ -338,11 +340,11 @@ docker volume inspect 卷名
 -v 容器目录:rw
 ~~~
 
-##  DockerFile挂载
+###  DockerFile挂载
 
 
 
-## 数据卷容器
+### 数据卷容器
 
 ~~~shell
 --volumes-from
@@ -356,13 +358,13 @@ docker volume inspect 卷名
 
 但是一旦持久化到了本地，本地的数据是不会删除的
 
-# DockerFile
+## DockerFile
 
 用来构建docker镜像的文件，命令参数脚本
 
 通过这个脚本可以生成镜像，镜像是一层一层的，脚本是一个一个的命令，每个命令都是一层
 
-## DockerFile 构建过程
+### DockerFile 构建过程
 
 **基础知识**
 
@@ -388,7 +390,7 @@ Docker容器：容器就是镜像运行起来提供服务的
 
 基础镜像 scratch
 
-## DockerFile指令
+### DockerFile指令
 
 ~~~dockerfile
 FROM			# 基础镜像，一切从这里开始构建
@@ -429,7 +431,7 @@ WORKDIR /app
 ENTRYPOINT [ "java", "-Djava.awt.headless=true", "-jar","/app/test.jar" ]
 ~~~
 
-## 发布镜像
+### 发布镜像
 
 ~~~shell
 # 登录
@@ -448,9 +450,9 @@ DockerFile：构建文件，定义了一切的步骤，源代码
 
 Dockerlmages：通过 DockerFile 构建生成的镜像，最终发布和运行的产品，可能是jar war
 
-## 虚悬镜像
+### 虚悬镜像
 
-仓库名、标签都是\<none>的镜像，俗称dangling image
+仓库名、标签都是&lt;none&gt;的镜像，俗称dangling image
 
 ~~~shell
 # 创建
@@ -463,9 +465,9 @@ docker image ls -f dangling=true
 docker image prune
 ~~~
 
-# Docker网络原理
+## Docker网络原理
 
-## Docker0
+### Docker0
 
 ~~~shell
 [root@localhost /]# ip addr
@@ -559,7 +561,7 @@ Docker中所有的网络接口都是虚拟的，虚拟的转发效率高
 
 只要容器删除，对应的一对网桥也会删除
 
-## --link
+### --link
 
 不建议使用
 
@@ -580,7 +582,7 @@ ff02::2 ip6-allrouters
 172.17.0.3      5f3ef2e83287
 ~~~
 
-## 自定义网络
+### 自定义网络
 
 容器互联
 
@@ -606,20 +608,20 @@ docker run -d -P --name tomcat02 --net test-net tomcat
 
 不同的集群使用不同的网络，保证集群是安全健康的
 
-## 网络连通
+### 网络连通
 
 ~~~shell
 # 将CONTAINER放到了NETWORK网络下，一个容器两个ip
 docker network connect NETWORK CONTAINER
 ~~~
 
-# IDEA整合Docker
+## IDEA整合Docker
 
-## Spring Boot 打包镜像
+### Spring Boot 打包镜像
 
 
 
-# Docker Compose
+## Docker Compose
 
 **容器编排**
 
@@ -694,7 +696,7 @@ docker-compose start				# 启动服务
 docker-compose stop					# 停止服务
 ~~~
 
-## 编排微服务
+### 编排微服务
 
 编写docker-compose.yml文件
 
@@ -757,15 +759,15 @@ networks:
 
 执行 docker-compose up或者执行 docker-compose up -d
 
-# Docker Swarm
+## Docker Swarm
 
 集群部署
 
-# CI\CD jenkins
+## CI\CD jenkins
 
 流水线
 
-# CIG
+## CIG
 
 CAdvisor
 

@@ -1,11 +1,13 @@
+# Spring Boot支持发送邮件
+
 通过Spring Boot整合邮件任务，支持发送邮件，可以实现服务故障时向指定邮箱发送邮件。
 
-# 0 开发环境
+## 0 开发环境
 
 - JDK：1.8
 - Spring Boot：2.7.18
 
-# 1 引入依赖
+## 1 引入依赖
 
 ~~~xml
 <dependency>
@@ -14,9 +16,9 @@
 </dependency>
 ~~~
 
-# 2 配置邮箱地址
+## 2 配置邮箱地址
 
-## 2.1 获取授权码
+### 2.1 获取授权码
 
 以QQ邮箱为例，点击**【设置】**，进入设置页面，点击**【账号】**标签，开启**【POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV服务】**
 
@@ -26,7 +28,7 @@
 
 ![image-20240509105228013](./assets/22-Spring%20Boot%E6%94%AF%E6%8C%81%E5%8F%91%E9%80%81%E9%82%AE%E4%BB%B6.assets/image-20240509105228013.png)
 
-## 2.2 配置邮箱地址
+### 2.2 配置邮箱地址
 
 ~~~yml
 server:
@@ -49,7 +51,7 @@ spring:
 
 这里，QQ邮箱需要**开启加密授权验证**，网易邮箱不需要
 
-# 3 测试
+## 3 测试
 
 新建测试类
 
@@ -81,13 +83,13 @@ public class MailApplicationTest {
 
 ![image-20240509111520864](./assets/22-Spring%20Boot%E6%94%AF%E6%8C%81%E5%8F%91%E9%80%81%E9%82%AE%E4%BB%B6.assets/image-20240509111520864.png)
 
-# 4 发送复杂邮件
+## 4 发送复杂邮件
 
-## 4.1 新建附件文件
+### 4.1 新建附件文件
 
 ![image-20240509115932355](./assets/22-Spring%20Boot%E6%94%AF%E6%8C%81%E5%8F%91%E9%80%81%E9%82%AE%E4%BB%B6.assets/image-20240509115932355.png)
 
-## 4.2 调整测试类
+### 4.2 调整测试类
 
 ~~~java
 @SpringBootTest(classes = MailApplication.class, webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)

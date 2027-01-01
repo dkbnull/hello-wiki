@@ -1,3 +1,5 @@
+# GitHub搭建个人博客
+
 > 本文讲解基于 GitHub 搭建个人博客的完整流程：从新建仓库、启用 Pages 讲起，以"纯手写 HTML"演示静态博客原理，再对比 Jekyll、Hexo、Hugo 三种生成器方案，最后介绍 GitHub Actions 自动部署、自定义域名与 SEO 优化。
 
 ---

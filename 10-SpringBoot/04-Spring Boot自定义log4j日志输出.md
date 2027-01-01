@@ -1,3 +1,5 @@
+# Spring Boot自定义log4j日志输出
+
 log4j提供了标准的日志输出，简单配置即可记录日志（参考[Spring Boot入门：使用AOP实现拦截器](https://blog.csdn.net/dkbnull/article/details/82847647) 8、日志记录），但使用默认Appender记录日志时，有时并不能满足我们的需求，这时我们可以自定义log4j日志输出格式。
 
 下面我们实现按日期记录日志，日志达到指定大小后重命名保存为新文件。

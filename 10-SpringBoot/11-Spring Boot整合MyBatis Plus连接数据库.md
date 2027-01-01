@@ -1,14 +1,16 @@
+# Spring Boot整合MyBatis Plus连接数据库
+
 在 [Spring Boot整合MyBatis连接数据库](https://blog.csdn.net/dkbnull/article/details/87278817) 这篇文章中，我们已经可以使用Spring Boot整合MyBatis来连接数据库，但随着使用，我们发现，MyBatis还是稍微有点复杂，那有没有更加简单的方式来操作数据库呢，我们惊奇的发现了MyBatis Plus。
 
 
 
-# 0 开发环境
+## 0 开发环境
 
 * JDK：1.8
 * Spring Boot：2.1.1.RELEASE
 * MySQL：5.7.13
 
-# 1 引入依赖
+## 1 引入依赖
 
 ~~~xml
 <dependency>
@@ -32,7 +34,7 @@
 </dependency>
 ~~~
 
-# 2 引入数据源
+## 2 引入数据源
 
 application.yml 增加如下配置信息
 
@@ -49,9 +51,9 @@ mybatis-plus:
   type-aliases-package: cn.wbnull.springbootdemo.entity   #对应实体类路径
 ~~~
 
-# 3 测试
+## 3 测试
 
-## 3.1 新建数据库表
+### 3.1 新建数据库表
 
 ~~~sql
 CREATE SCHEMA `test` DEFAULT CHARACTER SET utf8mb4 ;
@@ -67,7 +69,7 @@ INSERT INTO `test`.`user` (`name`) VALUES ('王五');
 INSERT INTO `test`.`user` (`name`) VALUES ('周六');
 ~~~
 
-## 3.2 创建实体类
+### 3.2 创建实体类
 
 ~~~java
 package cn.wbnull.springbootdemo.entity;
@@ -82,7 +84,7 @@ public class User {
 }
 ~~~
 
-## 3.3 创建Mapper
+### 3.3 创建Mapper
 
 ~~~java
 package cn.wbnull.springbootdemo.mapper;
@@ -97,7 +99,7 @@ public interface UserMapper extends BaseMapper<User> {
 }
 ~~~
 
-## 3.4 创建映射文件
+### 3.4 创建映射文件
 
 在 **resources** 目录下新建 **mapper** 文件夹，用于存放MyBatis Plus映射文件
 
@@ -119,7 +121,7 @@ public interface UserMapper extends BaseMapper<User> {
 </mapper>
 ```
 
-## 3.5 创建Service
+### 3.5 创建Service
 
 ~~~java
 package cn.wbnull.springbootdemo.service;
@@ -175,7 +177,7 @@ public class UserService {
 }
 ~~~
 
-## 3.6 创建Controller
+### 3.6 创建Controller
 
 ~~~java
 package cn.wbnull.springbootdemo.controller;
@@ -219,7 +221,7 @@ public class UserController {
 }
 ~~~
 
-## 3.7 项目启动类
+### 3.7 项目启动类
 
 增加@MapperScan，扫描mapper
 
@@ -240,15 +242,15 @@ public class MybatisPlusApplication {
 }
 ~~~
 
-## 3.8 测试
+### 3.8 测试
 
 使用Postman进行测试，输出结果如下
 
-### 3.8.1 select
+#### 3.8.1 select
 
 ![image-20240219172312713](./assets/11-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93.assets/image-20240219172312713.png)
 
-### 3.8.2 insert
+#### 3.8.2 insert
 
 ![image-20240219172351958](./assets/11-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93.assets/image-20240219172351958.png)
 
@@ -260,7 +262,7 @@ public class MybatisPlusApplication {
 
 ![image-20240219172621594](./assets/11-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93.assets/image-20240219172621594.png)
 
-### 3.8.3 update
+#### 3.8.3 update
 
 ![image-20240219172742641](./assets/11-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93.assets/image-20240219172742641.png)
 
@@ -268,7 +270,7 @@ public class MybatisPlusApplication {
 
 ![image-20240219172759750](./assets/11-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93.assets/image-20240219172759750.png)
 
-### 3.8.4 delete
+#### 3.8.4 delete
 
 ![image-20240219172841970](./assets/11-Spring%20Boot%E6%95%B4%E5%90%88MyBatis%20Plus%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93.assets/image-20240219172841970.png)
 
@@ -284,7 +286,7 @@ public class MybatisPlusApplication {
 
 并且，在我们实际开发中，如果存在大量数据库表，我们依旧可以使用Generator来自动生成代码
 
-# 4 条件构造器 QueryWrapper
+## 4 条件构造器 QueryWrapper
 
 上面 3.5 中，我们创建的Service类中，使用了QueryWrapper简化SQL，其基本用法可参考官方文档：[https://baomidou.com/pages/10c804/](https://baomidou.com/pages/10c804/)
 
@@ -334,9 +336,9 @@ public class MybatisPlusApplication {
 | **set**             | SQL SET 字段                                                 | set("name", "老李头")<br />set("name", "")`--->`数据库字段值变为空字符串<br />set("name", null)`--->`数据库字段值变为null |
 | **setSql**          | 设置 SET 部分 SQL                                            | setSql("name = '老李头'")                                    |
 
-# 5 代码生成器
+## 5 代码生成器
 
-## 5.1 引入依赖
+### 5.1 引入依赖
 
 ~~~xml
 <!-- 代码生成器 -->
@@ -354,7 +356,7 @@ public class MybatisPlusApplication {
 </dependency>
 ~~~
 
-## 5.2 新建代码生成器类
+### 5.2 新建代码生成器类
 
 代码生成器所有配置可参考官方文档：[https://baomidou.com/pages/981406/](https://baomidou.com/pages/981406/)
 
@@ -435,9 +437,9 @@ public class MybatisPlusGenerator {
 }
 ~~~
 
-## 5.3 测试
+### 5.3 测试
 
-### 5.3.1 新建数据库表
+#### 5.3.1 新建数据库表
 
 我们先新建一个数据库表，便于一会测试自动生成代码
 
@@ -450,7 +452,7 @@ CREATE TABLE `test`.`user_info` (
   PRIMARY KEY (`id`));
 ~~~~
 
-### 5.3.2 测试
+#### 5.3.2 测试
 
 运行MybatisPlusGenerator，输入需要生成的表名
 
