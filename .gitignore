@@ -1,5 +1,4 @@
-_site/
-*.html
-*.pyc
-__pycache__/
-.venv/
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
+.vitepress/.temp/

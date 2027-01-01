@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Deploy Pages
 
 on:
   push:
@@ -12,21 +12,26 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install -r requirements.txt
-      - run: python build_pages.py
+          # 创建时间与最后更新均取自 git 历史，需完整提交记录
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: .vitepress/dist
 
   deploy:
     needs: build

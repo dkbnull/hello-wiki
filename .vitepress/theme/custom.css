@@ -1,0 +1,43 @@
+/* ===== 品牌色覆盖：保留 Hello Wiki 绿（其余沿用 VitePress 默认配色） ===== */
+:root {
+  --vp-c-brand-1: #42b883;
+  --vp-c-brand-2: #4cd194;
+  --vp-c-brand-3: #35a474;
+  --vp-c-brand-soft: rgba(66, 184, 131, 0.14);
+}
+.dark {
+  --vp-c-brand-1: #4dbe91;
+  --vp-c-brand-2: #5cd0a1;
+  --vp-c-brand-3: #2e8a64;
+  --vp-c-brand-soft: rgba(66, 184, 131, 0.16);
+}
+
+/* ===== 正文内容加宽（默认 688px 偏窄，适配含宽代码块的教程文章） ===== */
+.VPDoc.has-aside .content-container {
+  max-width: 888px;
+}
+.VPDoc:not(.has-sidebar) .content {
+  max-width: 784px;
+}
+
+/* ===== 侧栏：分类下文章条目加大缩进（分类为 level-0，文章为其一级子项） ===== */
+.VPSidebar .VPSidebarItem.level-0 > .items {
+  padding-left: 24px;
+}
+
+/* ===== 正文徽标块（外部专栏/文末推广）横向排列，文章列表链接无下划线 ===== */
+.vp-doc p[align] a {
+  display: inline-block;
+  margin-right: 8px;
+  text-decoration: none;
+}
+.vp-doc ol a,
+.vp-doc ul a {
+  text-decoration: none;
+}
+
+/* ===== 正文外部链接无下划线 ===== */
+.vp-doc a[href*="://"],
+.vp-doc a[href*="://"]:hover {
+  text-decoration: none;
+}
